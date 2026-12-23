@@ -120,12 +120,12 @@ import name.abuchen.portfolio.util.Interval;
 
             switch (t.getType())
             {
-                case DIVIDENDS, INTEREST, RENT, TAXES, TAX_REFUND, FEES, FEES_REFUND:
+                case DIVIDENDS, INTEREST, INTEREST_CHARGE, RENT, TAXES, TAX_REFUND, FEES, FEES_REFUND:
                     records.get(t.getSecurity()).addLineItem(CalculationLineItem.of(account, t));
                     break;
                 case BUY, SELL:
                     break;
-                case DEPOSIT, REMOVAL, INCOME, EXPENSE, TRANSFER_IN, TRANSFER_OUT, INTEREST_CHARGE:
+                case DEPOSIT, REMOVAL, INCOME, EXPENSE, TRANSFER_IN, TRANSFER_OUT:
                 default:
                     throw new IllegalArgumentException(t.toString());
             }

@@ -8,9 +8,12 @@ import java.time.LocalDate;
 
 import org.junit.Test;
 
+import name.abuchen.portfolio.junit.AccountBuilder;
 import name.abuchen.portfolio.junit.PortfolioBuilder;
 import name.abuchen.portfolio.junit.SecurityBuilder;
 import name.abuchen.portfolio.junit.TestCurrencyConverter;
+import name.abuchen.portfolio.model.Account;
+import name.abuchen.portfolio.model.AccountTransaction;
 import name.abuchen.portfolio.model.Client;
 import name.abuchen.portfolio.model.CostMethod;
 import name.abuchen.portfolio.model.Security;
@@ -97,5 +100,29 @@ public class SecurityPerformanceSnapshotTest
 
         assertThat(position.getShares(), is(record.getSharesHeld()));
         assertThat(position.calculateValue(), is(record.getMarketValue()));
+    }
+
+    @Test
+    public void testInterestChargeLinkedToSecurityDoesNotFailSnapshot()
+    {
+        Client client = new Client();
+        Security security = new SecurityBuilder().addTo(client);
+        Account account = new AccountBuilder().addTo(client);
+
+        new PortfolioBuilder().buy(security, "2026-12-05", Values.Share.factorize(1), Values.Amount.factorize(100))
+                        .addTo(client);
+
+        var charge = new AccountTransaction();
+        charge.setType(AccountTransaction.Type.INTEREST_CHARGE);
+        charge.setDateTime(LocalDate.parse("2026-12-06").atStartOfDay());
+        charge.setSecurity(security);
+        charge.setMonetaryAmount(Money.of(CurrencyUnit.EUR, Values.Amount.factorize(0.01)));
+        account.addTransaction(charge);
+
+        var interval = Interval.of(LocalDate.parse("2026-12-01"), LocalDate.parse("2026-12-22"));
+        var snapshot = LazySecurityPerformanceSnapshot.create(client, new TestCurrencyConverter(), interval);
+
+        assertThat(snapshot.getRecords(), hasSize(1));
+        assertThat(snapshot.getRecords().get(0).getSecurity(), is(security));
     }
 }
