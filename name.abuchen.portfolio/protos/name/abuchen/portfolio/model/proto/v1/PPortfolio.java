@@ -294,6 +294,25 @@ private static final long serialVersionUID = 0L;
     return updatedAt_ == null ? com.google.protobuf.Timestamp.getDefaultInstance() : updatedAt_;
   }
 
+  public static final int DEFAULTLEVERAGEHUNDREDTHS_FIELD_NUMBER = 8;
+  private int defaultLeverageHundredths_ = 0;
+  /**
+   * <code>optional int32 defaultLeverageHundredths = 8;</code>
+   * @return Whether the defaultLeverageHundredths field is set.
+   */
+  @java.lang.Override
+  public boolean hasDefaultLeverageHundredths() {
+    return ((bitField0_ & 0x00000004) != 0);
+  }
+  /**
+   * <code>optional int32 defaultLeverageHundredths = 8;</code>
+   * @return The defaultLeverageHundredths.
+   */
+  @java.lang.Override
+  public int getDefaultLeverageHundredths() {
+    return defaultLeverageHundredths_;
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -329,6 +348,9 @@ private static final long serialVersionUID = 0L;
     if (updatedAt_ != null) {
       output.writeMessage(7, getUpdatedAt());
     }
+    if (((bitField0_ & 0x00000004) != 0)) {
+      output.writeInt32(8, defaultLeverageHundredths_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -361,6 +383,10 @@ private static final long serialVersionUID = 0L;
     if (updatedAt_ != null) {
       size += com.google.protobuf.CodedOutputStream
         .computeMessageSize(7, getUpdatedAt());
+    }
+    if (((bitField0_ & 0x00000004) != 0)) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt32Size(8, defaultLeverageHundredths_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -400,6 +426,11 @@ private static final long serialVersionUID = 0L;
       if (!getUpdatedAt()
           .equals(other.getUpdatedAt())) return false;
     }
+    if (hasDefaultLeverageHundredths() != other.hasDefaultLeverageHundredths()) return false;
+    if (hasDefaultLeverageHundredths()) {
+      if (getDefaultLeverageHundredths()
+          != other.getDefaultLeverageHundredths()) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -433,6 +464,10 @@ private static final long serialVersionUID = 0L;
     if (hasUpdatedAt()) {
       hash = (37 * hash) + UPDATEDAT_FIELD_NUMBER;
       hash = (53 * hash) + getUpdatedAt().hashCode();
+    }
+    if (hasDefaultLeverageHundredths()) {
+      hash = (37 * hash) + DEFAULTLEVERAGEHUNDREDTHS_FIELD_NUMBER;
+      hash = (53 * hash) + getDefaultLeverageHundredths();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -580,6 +615,7 @@ private static final long serialVersionUID = 0L;
         updatedAtBuilder_.dispose();
         updatedAtBuilder_ = null;
       }
+      defaultLeverageHundredths_ = 0;
       return this;
     }
 
@@ -649,6 +685,10 @@ private static final long serialVersionUID = 0L;
             ? updatedAt_
             : updatedAtBuilder_.build();
       }
+      if (((from_bitField0_ & 0x00000080) != 0)) {
+        result.defaultLeverageHundredths_ = defaultLeverageHundredths_;
+        to_bitField0_ |= 0x00000004;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -715,6 +755,9 @@ private static final long serialVersionUID = 0L;
       }
       if (other.hasUpdatedAt()) {
         mergeUpdatedAt(other.getUpdatedAt());
+      }
+      if (other.hasDefaultLeverageHundredths()) {
+        setDefaultLeverageHundredths(other.getDefaultLeverageHundredths());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -787,6 +830,11 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00000040;
               break;
             } // case 58
+            case 64: {
+              defaultLeverageHundredths_ = input.readInt32();
+              bitField0_ |= 0x00000080;
+              break;
+            } // case 64
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -1495,6 +1543,46 @@ private static final long serialVersionUID = 0L;
         updatedAt_ = null;
       }
       return updatedAtBuilder_;
+    }
+
+    private int defaultLeverageHundredths_ ;
+    /**
+     * <code>optional int32 defaultLeverageHundredths = 8;</code>
+     * @return Whether the defaultLeverageHundredths field is set.
+     */
+    @java.lang.Override
+    public boolean hasDefaultLeverageHundredths() {
+      return ((bitField0_ & 0x00000080) != 0);
+    }
+    /**
+     * <code>optional int32 defaultLeverageHundredths = 8;</code>
+     * @return The defaultLeverageHundredths.
+     */
+    @java.lang.Override
+    public int getDefaultLeverageHundredths() {
+      return defaultLeverageHundredths_;
+    }
+    /**
+     * <code>optional int32 defaultLeverageHundredths = 8;</code>
+     * @param value The defaultLeverageHundredths to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDefaultLeverageHundredths(int value) {
+
+      defaultLeverageHundredths_ = value;
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>optional int32 defaultLeverageHundredths = 8;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearDefaultLeverageHundredths() {
+      bitField0_ = (bitField0_ & ~0x00000080);
+      defaultLeverageHundredths_ = 0;
+      onChanged();
+      return this;
     }
     @java.lang.Override
     public final Builder setUnknownFields(

@@ -25,6 +25,7 @@ import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.widgets.Event;
 
 import name.abuchen.portfolio.model.CostMethod;
+import name.abuchen.portfolio.model.Leverage;
 import name.abuchen.portfolio.model.Named;
 import name.abuchen.portfolio.model.Transaction.Unit;
 import name.abuchen.portfolio.model.TransactionPair;
@@ -682,6 +683,52 @@ public class TradesTableViewer
                         withBoldFont(new NumberColorLabelProvider<>(Values.Percent2, returnMovingAverage::apply)));
         column.setSorter(ColumnViewerSorter.create(toComparable(returnMovingAverage)));
         column.setVisible(false);
+        support.addColumn(column);
+
+        column = new Column("leverage", Messages.ColumnLeverage, SWT.RIGHT, 70); //$NON-NLS-1$
+        var leverageValue = tradeValue(trade -> trade.isLeveraged() ? trade.getLeverageHundredths() : null);
+        column.setLabelProvider(withBoldFont(new ColumnLabelProvider()
+        {
+            @Override
+            public String getText(Object e)
+            {
+                Integer value = leverageValue.apply(e);
+                return value != null ? Leverage.format(value) : null;
+            }
+        }));
+        column.setSorter(ColumnViewerSorter.create(toComparable(leverageValue)));
+        support.addColumn(column);
+
+        column = new Column("margin", Messages.ColumnMargin, SWT.RIGHT, 80); //$NON-NLS-1$
+        var marginValue = tradeValue(Trade::getMargin);
+        column.setLabelProvider(withBoldFont(new ColumnLabelProvider()
+        {
+            @Override
+            public String getText(Object e)
+            {
+                return formatMoney(marginValue.apply(e));
+            }
+        }));
+        column.setSorter(ColumnViewerSorter.create(toComparable(marginValue)));
+        support.addColumn(column);
+
+        column = new Column("exposure", Messages.ColumnExposure, SWT.RIGHT, 80); //$NON-NLS-1$
+        var exposureValue = tradeValue(Trade::getExposure);
+        column.setLabelProvider(withBoldFont(new ColumnLabelProvider()
+        {
+            @Override
+            public String getText(Object e)
+            {
+                return formatMoney(exposureValue.apply(e));
+            }
+        }));
+        column.setSorter(ColumnViewerSorter.create(toComparable(exposureValue)));
+        support.addColumn(column);
+
+        column = new Column("return-on-margin", Messages.ColumnReturnOnMargin, SWT.RIGHT, 90); //$NON-NLS-1$
+        var returnOnMargin = tradeValue(Trade::getReturnOnMargin);
+        column.setLabelProvider(withBoldFont(new NumberColorLabelProvider<>(Values.Percent2, returnOnMargin)));
+        column.setSorter(ColumnViewerSorter.create(toComparable(returnOnMargin)));
         support.addColumn(column);
 
         column = new Column("note", Messages.ColumnNote, SWT.LEFT, 80); //$NON-NLS-1$

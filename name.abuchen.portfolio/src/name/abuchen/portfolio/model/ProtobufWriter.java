@@ -272,6 +272,8 @@ import name.abuchen.portfolio.money.Money;
             if (newAccount.hasNote())
                 account.setNote(newAccount.getNote());
             account.setRetired(newAccount.getIsRetired());
+            if (newAccount.hasCashflowRole())
+                account.setCashflowRole(CashflowRole.parse(newAccount.getCashflowRole()));
 
             account.getAttributes().fromProto(newAccount.getAttributesList(), client);
 
@@ -296,6 +298,9 @@ import name.abuchen.portfolio.money.Money;
                                 .findAny().ifPresent(portfolio::setReferenceAccount);
 
             portfolio.getAttributes().fromProto(newPortfolio.getAttributesList(), client);
+
+            if (newPortfolio.hasDefaultLeverageHundredths())
+                portfolio.setDefaultLeverageHundredths(newPortfolio.getDefaultLeverageHundredths());
 
             portfolio.setUpdatedAt(fromUpdatedAtTimestamp(newPortfolio.getUpdatedAt()));
 
@@ -343,6 +348,7 @@ import name.abuchen.portfolio.money.Money;
                     buysell.setSecurity(lookup.getSecurity(newTransaction.getSecurity()));
 
                     loadTransactionUnits(newTransaction, portfolioTx);
+                    loadLeverage(newTransaction, portfolioTx);
 
                     portfolioTx.setUpdatedAt(fromUpdatedAtTimestamp(newTransaction.getUpdatedAt()));
                     accountTx.setUpdatedAt(fromUpdatedAtTimestamp(newTransaction.getOtherUpdatedAt()));
@@ -584,6 +590,8 @@ import name.abuchen.portfolio.money.Money;
             t.setSource(newTransaction.getSource());
         if (t instanceof AccountTransaction accountTransaction && newTransaction.hasCategory())
             accountTransaction.setCategory(newTransaction.getCategory());
+        if (t instanceof PortfolioTransaction portfolioTransaction)
+            loadLeverage(newTransaction, portfolioTransaction);
 
         t.setShares(newTransaction.getShares());
 
@@ -596,6 +604,14 @@ import name.abuchen.portfolio.money.Money;
         loadTransactionUnits(newTransaction, t);
 
         t.setUpdatedAt(fromUpdatedAtTimestamp(newTransaction.getUpdatedAt()));
+    }
+
+    private void loadLeverage(PTransaction newTransaction, PortfolioTransaction transaction)
+    {
+        if (newTransaction.hasLeverageHundredths())
+            transaction.setLeverageHundredths(newTransaction.getLeverageHundredths());
+        if (newTransaction.hasMargin())
+            transaction.setMargin(newTransaction.getMargin());
     }
 
     private void loadTransactionUnits(PTransaction newTransaction, Transaction t)
@@ -1040,6 +1056,7 @@ import name.abuchen.portfolio.money.Money;
             if (account.getNote() != null)
                 newAccount.setNote(account.getNote());
             newAccount.setIsRetired(account.isRetired());
+            newAccount.setCashflowRole(account.getCashflowRole().name());
 
             newAccount.addAllAttributes(account.getAttributes().toProto(client));
 
@@ -1065,6 +1082,9 @@ import name.abuchen.portfolio.money.Money;
                 newPortfolio.setReferenceAccount(portfolio.getReferenceAccount().getUUID());
 
             newPortfolio.addAllAttributes(portfolio.getAttributes().toProto(client));
+
+            if (portfolio.getDefaultLeverageHundredths() > 0)
+                newPortfolio.setDefaultLeverageHundredths(portfolio.getDefaultLeverageHundredths());
 
             newPortfolio.setUpdatedAt(asUpdatedAtTimestamp(portfolio.getUpdatedAt()));
 
@@ -1217,6 +1237,13 @@ import name.abuchen.portfolio.money.Money;
             newTransaction.setSource(t.getSource());
         if (t instanceof AccountTransaction accountTransaction && accountTransaction.getCategory() != null)
             newTransaction.setCategory(accountTransaction.getCategory());
+        if (t instanceof PortfolioTransaction portfolioTransaction)
+        {
+            if (portfolioTransaction.getLeverageHundredths() > 0)
+                newTransaction.setLeverageHundredths(portfolioTransaction.getLeverageHundredths());
+            if (portfolioTransaction.getMargin() > 0)
+                newTransaction.setMargin(portfolioTransaction.getMargin());
+        }
 
         newTransaction.setShares(t.getShares());
 

@@ -14,6 +14,12 @@ public class Portfolio implements Named, TransactionOwner<PortfolioTransaction>,
 
     private Account referenceAccount;
 
+    /**
+     * Default leverage for trades in this portfolio, in hundredths. Zero means
+     * trades are unleveraged unless a transaction sets its own leverage.
+     */
+    private int defaultLeverageHundredths;
+
     private List<PortfolioTransaction> transactions = new ArrayList<>();
 
     private Attributes attributes;
@@ -94,6 +100,17 @@ public class Portfolio implements Named, TransactionOwner<PortfolioTransaction>,
     public void setReferenceAccount(Account referenceAccount)
     {
         this.referenceAccount = referenceAccount;
+        this.updatedAt = Instant.now();
+    }
+
+    public int getDefaultLeverageHundredths()
+    {
+        return defaultLeverageHundredths;
+    }
+
+    public void setDefaultLeverageHundredths(int defaultLeverageHundredths)
+    {
+        this.defaultLeverageHundredths = Leverage.clamp(defaultLeverageHundredths);
         this.updatedAt = Instant.now();
     }
 

@@ -295,4 +295,26 @@ public interface PTransactionOrBuilder extends
    */
   com.google.protobuf.ByteString
       getCategoryBytes();
+
+  /**
+   * <code>optional int32 leverageHundredths = 20;</code>
+   * @return Whether the leverageHundredths field is set.
+   */
+  boolean hasLeverageHundredths();
+  /**
+   * <code>optional int32 leverageHundredths = 20;</code>
+   * @return The leverageHundredths.
+   */
+  int getLeverageHundredths();
+
+  /**
+   * <code>optional int64 margin = 21;</code>
+   * @return Whether the margin field is set.
+   */
+  boolean hasMargin();
+  /**
+   * <code>optional int64 margin = 21;</code>
+   * @return The margin.
+   */
+  long getMargin();
 }

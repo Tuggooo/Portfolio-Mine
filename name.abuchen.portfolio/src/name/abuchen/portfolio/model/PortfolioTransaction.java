@@ -65,6 +65,18 @@ public class PortfolioTransaction extends Transaction
 
     private Type type;
 
+    /**
+     * Leverage in hundredths. 1000 means 10.00x. Zero means the transaction
+     * uses the portfolio default, or no leverage.
+     */
+    private int leverageHundredths;
+
+    /**
+     * Cash posted as margin, in the transaction currency. Zero means derive the
+     * margin from the booked position value and the leverage.
+     */
+    private long margin;
+
     @Deprecated
     /* package */transient long fees;
 
@@ -107,6 +119,33 @@ public class PortfolioTransaction extends Transaction
     public void setType(Type type)
     {
         this.type = type;
+        setUpdatedAt(Instant.now());
+    }
+
+    public int getLeverageHundredths()
+    {
+        return leverageHundredths;
+    }
+
+    public void setLeverageHundredths(int leverageHundredths)
+    {
+        this.leverageHundredths = Leverage.clamp(leverageHundredths);
+        setUpdatedAt(Instant.now());
+    }
+
+    public boolean isLeveraged()
+    {
+        return Leverage.isLeveraged(leverageHundredths);
+    }
+
+    public long getMargin()
+    {
+        return margin;
+    }
+
+    public void setMargin(long margin)
+    {
+        this.margin = Math.max(0, margin);
         setUpdatedAt(Instant.now());
     }
 

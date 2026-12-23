@@ -998,6 +998,44 @@ private static final long serialVersionUID = 0L;
     }
   }
 
+  public static final int LEVERAGEHUNDREDTHS_FIELD_NUMBER = 20;
+  private int leverageHundredths_ = 0;
+  /**
+   * <code>optional int32 leverageHundredths = 20;</code>
+   * @return Whether the leverageHundredths field is set.
+   */
+  @java.lang.Override
+  public boolean hasLeverageHundredths() {
+    return ((bitField0_ & 0x00001000) != 0);
+  }
+  /**
+   * <code>optional int32 leverageHundredths = 20;</code>
+   * @return The leverageHundredths.
+   */
+  @java.lang.Override
+  public int getLeverageHundredths() {
+    return leverageHundredths_;
+  }
+
+  public static final int MARGIN_FIELD_NUMBER = 21;
+  private long margin_ = 0L;
+  /**
+   * <code>optional int64 margin = 21;</code>
+   * @return Whether the margin field is set.
+   */
+  @java.lang.Override
+  public boolean hasMargin() {
+    return ((bitField0_ & 0x00002000) != 0);
+  }
+  /**
+   * <code>optional int64 margin = 21;</code>
+   * @return The margin.
+   */
+  @java.lang.Override
+  public long getMargin() {
+    return margin_;
+  }
+
   private byte memoizedIsInitialized = -1;
   @java.lang.Override
   public final boolean isInitialized() {
@@ -1068,6 +1106,12 @@ private static final long serialVersionUID = 0L;
     }
     if (((bitField0_ & 0x00000800) != 0)) {
       com.google.protobuf.GeneratedMessageV3.writeString(output, 19, category_);
+    }
+    if (((bitField0_ & 0x00001000) != 0)) {
+      output.writeInt32(20, leverageHundredths_);
+    }
+    if (((bitField0_ & 0x00002000) != 0)) {
+      output.writeInt64(21, margin_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -1142,6 +1186,14 @@ private static final long serialVersionUID = 0L;
     }
     if (((bitField0_ & 0x00000800) != 0)) {
       size += com.google.protobuf.GeneratedMessageV3.computeStringSize(19, category_);
+    }
+    if (((bitField0_ & 0x00001000) != 0)) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt32Size(20, leverageHundredths_);
+    }
+    if (((bitField0_ & 0x00002000) != 0)) {
+      size += com.google.protobuf.CodedOutputStream
+        .computeInt64Size(21, margin_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -1237,6 +1289,16 @@ private static final long serialVersionUID = 0L;
       if (!getCategory()
           .equals(other.getCategory())) return false;
     }
+    if (hasLeverageHundredths() != other.hasLeverageHundredths()) return false;
+    if (hasLeverageHundredths()) {
+      if (getLeverageHundredths()
+          != other.getLeverageHundredths()) return false;
+    }
+    if (hasMargin() != other.hasMargin()) return false;
+    if (hasMargin()) {
+      if (getMargin()
+          != other.getMargin()) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -1317,6 +1379,15 @@ private static final long serialVersionUID = 0L;
     if (hasCategory()) {
       hash = (37 * hash) + CATEGORY_FIELD_NUMBER;
       hash = (53 * hash) + getCategory().hashCode();
+    }
+    if (hasLeverageHundredths()) {
+      hash = (37 * hash) + LEVERAGEHUNDREDTHS_FIELD_NUMBER;
+      hash = (53 * hash) + getLeverageHundredths();
+    }
+    if (hasMargin()) {
+      hash = (37 * hash) + MARGIN_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getMargin());
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -1498,6 +1569,8 @@ private static final long serialVersionUID = 0L;
         exDateBuilder_ = null;
       }
       category_ = "";
+      leverageHundredths_ = 0;
+      margin_ = 0L;
       return this;
     }
 
@@ -1619,6 +1692,14 @@ private static final long serialVersionUID = 0L;
         result.category_ = category_;
         to_bitField0_ |= 0x00000800;
       }
+      if (((from_bitField0_ & 0x00080000) != 0)) {
+        result.leverageHundredths_ = leverageHundredths_;
+        to_bitField0_ |= 0x00001000;
+      }
+      if (((from_bitField0_ & 0x00100000) != 0)) {
+        result.margin_ = margin_;
+        to_bitField0_ |= 0x00002000;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -1735,6 +1816,12 @@ private static final long serialVersionUID = 0L;
         category_ = other.category_;
         bitField0_ |= 0x00040000;
         onChanged();
+      }
+      if (other.hasLeverageHundredths()) {
+        setLeverageHundredths(other.getLeverageHundredths());
+      }
+      if (other.hasMargin()) {
+        setMargin(other.getMargin());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -1873,6 +1960,16 @@ private static final long serialVersionUID = 0L;
               bitField0_ |= 0x00040000;
               break;
             } // case 154
+            case 160: {
+              leverageHundredths_ = input.readInt32();
+              bitField0_ |= 0x00080000;
+              break;
+            } // case 160
+            case 168: {
+              margin_ = input.readInt64();
+              bitField0_ |= 0x00100000;
+              break;
+            } // case 168
             default: {
               if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                 done = true; // was an endgroup tag
@@ -3582,6 +3679,86 @@ private static final long serialVersionUID = 0L;
       checkByteStringIsUtf8(value);
       category_ = value;
       bitField0_ |= 0x00040000;
+      onChanged();
+      return this;
+    }
+
+    private int leverageHundredths_ ;
+    /**
+     * <code>optional int32 leverageHundredths = 20;</code>
+     * @return Whether the leverageHundredths field is set.
+     */
+    @java.lang.Override
+    public boolean hasLeverageHundredths() {
+      return ((bitField0_ & 0x00080000) != 0);
+    }
+    /**
+     * <code>optional int32 leverageHundredths = 20;</code>
+     * @return The leverageHundredths.
+     */
+    @java.lang.Override
+    public int getLeverageHundredths() {
+      return leverageHundredths_;
+    }
+    /**
+     * <code>optional int32 leverageHundredths = 20;</code>
+     * @param value The leverageHundredths to set.
+     * @return This builder for chaining.
+     */
+    public Builder setLeverageHundredths(int value) {
+
+      leverageHundredths_ = value;
+      bitField0_ |= 0x00080000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>optional int32 leverageHundredths = 20;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearLeverageHundredths() {
+      bitField0_ = (bitField0_ & ~0x00080000);
+      leverageHundredths_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private long margin_ ;
+    /**
+     * <code>optional int64 margin = 21;</code>
+     * @return Whether the margin field is set.
+     */
+    @java.lang.Override
+    public boolean hasMargin() {
+      return ((bitField0_ & 0x00100000) != 0);
+    }
+    /**
+     * <code>optional int64 margin = 21;</code>
+     * @return The margin.
+     */
+    @java.lang.Override
+    public long getMargin() {
+      return margin_;
+    }
+    /**
+     * <code>optional int64 margin = 21;</code>
+     * @param value The margin to set.
+     * @return This builder for chaining.
+     */
+    public Builder setMargin(long value) {
+
+      margin_ = value;
+      bitField0_ |= 0x00100000;
+      onChanged();
+      return this;
+    }
+    /**
+     * <code>optional int64 margin = 21;</code>
+     * @return This builder for chaining.
+     */
+    public Builder clearMargin() {
+      bitField0_ = (bitField0_ & ~0x00100000);
+      margin_ = 0L;
       onChanged();
       return this;
     }

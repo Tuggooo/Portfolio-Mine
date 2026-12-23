@@ -131,6 +131,8 @@ public class Messages extends NLS
     public static String ColumnCapitalGainsPercent_Option;
     public static String ColumnCategoryKey;
     public static String ColumnCashflowCategory;
+    public static String ColumnCashflowRole;
+    public static String ColumnPlace;
     public static String ColumnCashflowKind;
     public static String ColumnChangeOnPrevious;
     public static String ColumnChangeOnPrevious_MenuLabel;
@@ -145,6 +147,7 @@ public class Messages extends NLS
     public static String ColumnCurrency;
     public static String ColumnCurrencyGains;
     public static String ColumnCurrencyProvider;
+    public static String ColumnDefaultLeverage;
     public static String ColumnCurrentQuote;
     public static String ColumnCurrentShares;
     public static String ColumnDataSeries;
@@ -203,6 +206,7 @@ public class Messages extends NLS
     public static String ColumnExchangeRate;
     public static String ColumnExDate;
     public static String ColumnExitValue;
+    public static String ColumnExposure;
     public static String ColumnExpectedBalance;
     public static String ColumnExpectedReturn;
     public static String ColumnExpectedReturn_Description;
@@ -248,9 +252,11 @@ public class Messages extends NLS
     public static String ColumnLatestHistoricalDate_MenuLabel;
     public static String ColumnLatestPrice;
     public static String ColumnLatestTrade;
+    public static String ColumnLeverage;
     public static String ColumnLevels;
     public static String ColumnMarketValue;
     public static String ColumnMarketValueBaseCurrency;
+    public static String ColumnMargin;
     public static String ColumnMaxDrawdown;
     public static String ColumnMaxDrawdownDuration;
     public static String ColumnMessage;
@@ -320,6 +326,7 @@ public class Messages extends NLS
     public static String ColumnReferenceAccount;
     public static String ColumnRetired;
     public static String ColumnReturn;
+    public static String ColumnReturnOnMargin;
     public static String ColumnSecurity;
     public static String ColumnSecurityExchange;
     public static String ColumnSecurityType;
@@ -590,6 +597,7 @@ public class Messages extends NLS
     public static String LabelActiveSecurities;
     public static String LabelAddExpense;
     public static String LabelAddIncome;
+    public static String LabelAddDeposit;
     public static String LabelAdditionsAndModifications;
     public static String LabelAdhocFilter;
     public static String LabelAfterTaxAndFees;
@@ -748,8 +756,13 @@ public class Messages extends NLS
     public static String LabelExpenses;
     public static String LabelExpensesAndIncome;
     public static String LabelExpensesAndIncomeByMonth;
+    public static String LabelExpensesByCategory;
+    public static String LabelExpensesByPlace;
+    public static String LabelOtherPlaces;
     public static String LabelExpensesAndIncomeSelectStartYear;
     public static String LabelExpensesAndIncomeSummary;
+    public static String LabelRealizedTrades;
+    public static String LabelRealizedLeveragedTrades;
     public static String LabelExport;
     public static String LabelFees;
     public static String LabelFeesAccumulated;

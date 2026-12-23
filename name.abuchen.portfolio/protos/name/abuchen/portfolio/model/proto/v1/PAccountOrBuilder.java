@@ -104,4 +104,21 @@ public interface PAccountOrBuilder extends
    * <code>.google.protobuf.Timestamp updatedAt = 7;</code>
    */
   com.google.protobuf.TimestampOrBuilder getUpdatedAtOrBuilder();
+
+  /**
+   * <code>optional string cashflowRole = 8;</code>
+   * @return Whether the cashflowRole field is set.
+   */
+  boolean hasCashflowRole();
+  /**
+   * <code>optional string cashflowRole = 8;</code>
+   * @return The cashflowRole.
+   */
+  java.lang.String getCashflowRole();
+  /**
+   * <code>optional string cashflowRole = 8;</code>
+   * @return The bytes for cashflowRole.
+   */
+  com.google.protobuf.ByteString
+      getCashflowRoleBytes();
 }

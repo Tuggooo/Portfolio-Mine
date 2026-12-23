@@ -31,6 +31,7 @@ import org.eclipse.jface.viewers.TableViewerColumn;
 import org.eclipse.swt.SWT;
 import org.eclipse.swt.custom.CTabFolder;
 import org.eclipse.swt.custom.CTabItem;
+import org.eclipse.swt.graphics.Color;
 import org.eclipse.swt.graphics.Font;
 import org.eclipse.swt.widgets.Composite;
 import org.eclipse.swt.widgets.Control;
@@ -41,6 +42,7 @@ import org.eclipse.swt.widgets.TableColumn;
 import name.abuchen.portfolio.model.Account;
 import name.abuchen.portfolio.model.AccountTransaction;
 import name.abuchen.portfolio.model.TransactionPair;
+import name.abuchen.portfolio.money.CurrencyConverter;
 import name.abuchen.portfolio.money.CurrencyConverterImpl;
 import name.abuchen.portfolio.money.ExchangeRateProviderFactory;
 import name.abuchen.portfolio.money.Money;
@@ -48,6 +50,7 @@ import name.abuchen.portfolio.money.Values;
 import name.abuchen.portfolio.snapshot.CashflowCollector;
 import name.abuchen.portfolio.snapshot.CashflowCollector.MonthlyLine;
 import name.abuchen.portfolio.snapshot.CashflowCollector.MonthlyReport;
+import name.abuchen.portfolio.snapshot.CashflowCollector.PlaceTotal;
 import name.abuchen.portfolio.ui.Images;
 import name.abuchen.portfolio.ui.Messages;
 import name.abuchen.portfolio.ui.dialogs.transactions.AccountTransactionDialog;
@@ -55,6 +58,7 @@ import name.abuchen.portfolio.ui.dialogs.transactions.OpenDialogAction;
 import name.abuchen.portfolio.ui.editor.AbstractFinanceView;
 import name.abuchen.portfolio.ui.util.DropDown;
 import name.abuchen.portfolio.ui.util.SimpleAction;
+import name.abuchen.portfolio.ui.util.chart.BarChart;
 import name.abuchen.portfolio.ui.util.viewers.Column;
 import name.abuchen.portfolio.ui.util.viewers.ShowHideColumnHelper;
 
@@ -77,6 +81,9 @@ public class ExpensesIncomeView extends AbstractFinanceView
     private TableViewer monthTable;
     private TableColumnLayout monthLayout;
     private TableViewer transactionTable;
+    private BarChart categoryChart;
+    private BarChart placeChart;
+    private Color barColor;
     private Font boldFont;
     private DropDown yearDropDown;
 
@@ -92,6 +99,7 @@ public class ExpensesIncomeView extends AbstractFinanceView
     protected void addButtons(ToolBarManager manager)
     {
         manager.add(new SimpleAction(Messages.LabelAddIncome, a -> openTransaction(AccountTransaction.Type.INCOME)));
+        manager.add(new SimpleAction(Messages.LabelAddDeposit, a -> openTransaction(AccountTransaction.Type.DEPOSIT)));
         manager.add(new SimpleAction(Messages.LabelAddExpense, a -> openTransaction(AccountTransaction.Type.EXPENSE)));
         manager.add(new SimpleAction(AccountTransaction.Type.REMOVAL.toString() + "...", //$NON-NLS-1$
                         a -> openTransaction(AccountTransaction.Type.REMOVAL)));
@@ -127,6 +135,10 @@ public class ExpensesIncomeView extends AbstractFinanceView
         GridDataFactory.fillDefaults().grab(true, true).applyTo(folder);
 
         createMonthTab(folder);
+        barColor = new Color(80, 200, 110);
+        container.addDisposeListener(e -> barColor.dispose());
+        createChartTab(folder, Messages.LabelExpensesByCategory, true);
+        createChartTab(folder, Messages.LabelExpensesByPlace, false);
         createTransactionsTab(folder);
         folder.setSelection(0);
 
@@ -200,11 +212,23 @@ public class ExpensesIncomeView extends AbstractFinanceView
             @Override
             public String getText(Object element)
             {
-                var cashflowCategory = CashflowCollector.categoryOf(tx(element));
+                var cashflowCategory = CashflowCollector.categoryOf(getClient(), (Account) pair(element).getOwner(),
+                                tx(element));
                 return cashflowCategory != null ? cashflowCategory.toString() : "";
             }
         });
         helper.addColumn(txCategory);
+
+        var place = new Column(Messages.ColumnPlace, SWT.LEFT, 160);
+        place.setLabelProvider(new ColumnLabelProvider()
+        {
+            @Override
+            public String getText(Object element)
+            {
+                return CashflowCollector.placeOf(tx(element));
+            }
+        });
+        helper.addColumn(place);
 
         var amount = new Column(Messages.ColumnAmount, SWT.RIGHT, 110);
         amount.setLabelProvider(new ColumnLabelProvider()
@@ -251,13 +275,82 @@ public class ExpensesIncomeView extends AbstractFinanceView
 
         rebuildMonthColumns();
         transactionTable.setInput(report.transactions());
+        updateCharts(converter);
 
         var currency = getClient().getBaseCurrency();
         summary.setText(MessageFormat.format(Messages.LabelExpensesAndIncomeSummary,
                         Values.Money.format(Money.of(currency, report.totalIncome().getSum())),
                         Values.Money.format(Money.of(currency, report.totalExpenses().getSum())),
+                        Values.Money.format(Money.of(currency, report.realizedTrades().getSum())),
+                        Values.Money.format(Money.of(currency, report.realizedLeveragedTrades().getSum())),
                         Values.Money.format(Money.of(currency, report.net().getSum()))));
         updateTitle(Messages.LabelExpensesAndIncome);
+    }
+
+    private void createChartTab(CTabFolder folder, String title, boolean byCategory)
+    {
+        var chart = new BarChart(folder, title);
+        if (byCategory)
+            categoryChart = chart;
+        else
+            placeChart = chart;
+
+        var item = new CTabItem(folder, SWT.NONE);
+        item.setText(title);
+        item.setImage(Images.VIEW_BARCHART.image());
+        item.setControl(chart);
+    }
+
+    private void updateCharts(CurrencyConverter converter)
+    {
+        if (categoryChart == null || categoryChart.isDisposed() || placeChart == null || placeChart.isDisposed())
+            return;
+
+        var categories = new ArrayList<String>();
+        var categoryValues = new ArrayList<Double>();
+        for (MonthlyLine line : report.lines())
+        {
+            if (line.getKind() != CashflowCollector.LineKind.EXPENSE_CATEGORY || line.getSum() == 0)
+                continue;
+            categories.add(line.getCategory().toString());
+            categoryValues.add(line.getSum() / Values.Amount.divider());
+        }
+        fillChart(categoryChart, categories, categoryValues);
+
+        var places = CashflowCollector.expensesByPlace(getClient(), converter, startYear);
+        var placeLabels = new ArrayList<String>();
+        var placeValues = new ArrayList<Double>();
+        var other = 0L;
+        for (var index = 0; index < places.size(); index++)
+        {
+            PlaceTotal total = places.get(index);
+            if (index < 12 || places.size() <= 13)
+            {
+                placeLabels.add(total.place());
+                placeValues.add(total.total().getAmount() / Values.Amount.divider());
+            }
+            else
+            {
+                other += total.total().getAmount();
+            }
+        }
+        if (other > 0)
+        {
+            placeLabels.add(Messages.LabelOtherPlaces);
+            placeValues.add(other / Values.Amount.divider());
+        }
+        fillChart(placeChart, placeLabels, placeValues);
+    }
+
+    private void fillChart(BarChart chart, List<String> labels, List<Double> values)
+    {
+        for (var series : chart.getSeriesSet().getSeries())
+            chart.getSeriesSet().deleteSeries(series.getId());
+
+        chart.setCategories(labels);
+        var data = values.stream().mapToDouble(Double::doubleValue).toArray();
+        chart.addSeries("expenses", Messages.LabelExpenses, data, barColor, true);
+        chart.adjustRange();
     }
 
     private void rebuildMonthColumns()
@@ -371,6 +464,8 @@ public class ExpensesIncomeView extends AbstractFinanceView
         {
             case TOTAL_EXPENSES -> Messages.LabelTotalExpenses;
             case TOTAL_INCOME -> Messages.LabelTotalIncome;
+            case REALIZED_TRADES -> Messages.LabelRealizedTrades;
+            case REALIZED_LEVERAGED_TRADES -> Messages.LabelRealizedLeveragedTrades;
             case NET -> Messages.LabelNet;
             case EXPENSE_CATEGORY, INCOME_CATEGORY -> line.getCategory().toString();
         };

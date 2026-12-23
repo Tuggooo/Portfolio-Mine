@@ -117,6 +117,8 @@ message PAccount {
   repeated PKeyValue attributes = 6;
 	
   google.protobuf.Timestamp updatedAt = 7;
+
+  optional string cashflowRole = 8;
 }
 
 message PPortfolio {
@@ -130,6 +132,8 @@ message PPortfolio {
   repeated PKeyValue attributes = 6;
 	
   google.protobuf.Timestamp updatedAt = 7;
+
+  optional int32 defaultLeverageHundredths = 8;
 }
 
 message PTransactionUnit {
@@ -194,6 +198,8 @@ message PTransaction {
   optional string source = 17;
   optional PLocalDateTime exDate = 18;
   optional string category = 19;
+  optional int32 leverageHundredths = 20;
+  optional int64 margin = 21;
 }
 
 message PInvestmentPlan {

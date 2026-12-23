@@ -949,6 +949,12 @@ public class ClientFactory
                 // added exDate date field
             case 69: // NOSONAR
                 // added RENT account transaction type
+            case 70: // NOSONAR
+                // added cash-flow role on accounts
+                CashflowRole.suggestDefaults(client);
+            case 71: // NOSONAR
+                // added leverage and margin on trades
+                Leverage.suggestCfdDefaults(client);
 
                 client.setVersion(Client.CURRENT_VERSION);
                 break;

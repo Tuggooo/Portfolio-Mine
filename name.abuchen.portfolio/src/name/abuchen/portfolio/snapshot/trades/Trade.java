@@ -15,6 +15,7 @@ import name.abuchen.portfolio.math.IRR;
 import name.abuchen.portfolio.model.Adaptable;
 import name.abuchen.portfolio.model.Client;
 import name.abuchen.portfolio.model.CostMethod;
+import name.abuchen.portfolio.model.Leverage;
 import name.abuchen.portfolio.model.Named;
 import name.abuchen.portfolio.model.Portfolio;
 import name.abuchen.portfolio.model.PortfolioTransaction;
@@ -59,6 +60,9 @@ public class Trade implements Adaptable
     private Money exitValueWithoutTaxesAndFees;
     private long holdingPeriod;
     private double irr;
+    private int leverageHundredths;
+    private Money margin;
+    private Money exposure;
 
     private LazyValue<Money> entryValueMovingAverage;
     private LazyValue<Money> entryValueMovingAverageWithoutTaxesAndFees;
@@ -147,11 +151,53 @@ public class Trade implements Adaptable
         this.setStart(transactions.get(0).getTransaction().getDateTime());
 
         calculateIRR(converter);
+        calculateLeverage(converter);
 
         this.entryValueMovingAverage = new LazyValue<>(
                         () -> getMovingAverageCost(client, converter, TaxesAndFees.INCLUDED));
         this.entryValueMovingAverageWithoutTaxesAndFees = new LazyValue<>(
                         () -> getMovingAverageCost(client, converter, TaxesAndFees.NOT_INCLUDED));
+    }
+
+    private void calculateLeverage(CurrencyConverter converter)
+    {
+        this.leverageHundredths = 0;
+        this.margin = null;
+        this.exposure = null;
+
+        boolean isLong = isLong();
+        long explicitMargin = 0;
+        boolean hasExplicitMargin = false;
+        int transactionLeverage = 0;
+
+        for (var pair : transactions)
+        {
+            var transaction = pair.getTransaction();
+            if (transaction.getType().isPurchase() != isLong)
+                continue;
+
+            if (transactionLeverage == 0 && transaction.isLeveraged())
+                transactionLeverage = transaction.getLeverageHundredths();
+
+            if (transaction.getMargin() > 0)
+            {
+                hasExplicitMargin = true;
+                explicitMargin += Money.of(transaction.getCurrencyCode(), transaction.getMargin())
+                                .with(converter.at(transaction.getDateTime())).getAmount();
+            }
+        }
+
+        if (transactionLeverage == 0 && portfolio != null)
+            transactionLeverage = portfolio.getDefaultLeverageHundredths();
+
+        if (!Leverage.isLeveraged(transactionLeverage) || entryValue == null)
+            return;
+
+        this.leverageHundredths = transactionLeverage;
+        long marginAmount = hasExplicitMargin ? explicitMargin
+                        : Leverage.marginFromNotional(entryValue.getAmount(), transactionLeverage);
+        this.margin = Money.of(entryValue.getCurrencyCode(), marginAmount);
+        this.exposure = isClosed() ? entryValue : exitValue;
     }
 
     private void calculateIRR(CurrencyConverter converter)
@@ -368,6 +414,33 @@ public class Trade implements Adaptable
     public double getReturnMovingAverage()
     {
         return (exitValue.getAmount() / (double) entryValueMovingAverage.get().getAmount()) - 1;
+    }
+
+    public boolean isLeveraged()
+    {
+        return Leverage.isLeveraged(leverageHundredths);
+    }
+
+    public int getLeverageHundredths()
+    {
+        return leverageHundredths;
+    }
+
+    public Money getMargin()
+    {
+        return margin;
+    }
+
+    public Money getExposure()
+    {
+        return exposure;
+    }
+
+    public Double getReturnOnMargin()
+    {
+        if (!isLeveraged() || margin == null || margin.getAmount() == 0 || entryValue == null)
+            return null;
+        return getProfitLoss().getAmount() / (double) margin.getAmount();
     }
 
     /**

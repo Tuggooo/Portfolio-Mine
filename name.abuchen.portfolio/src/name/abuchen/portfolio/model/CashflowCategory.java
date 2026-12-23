@@ -26,6 +26,7 @@ public enum CashflowCategory
     REFUNDS(Kind.INCOME), //
     INTEREST(Kind.INCOME), //
     DIVIDENDS(Kind.INCOME), //
+    DEPOSITS(Kind.INCOME), //
     OTHER_INCOME(Kind.INCOME);
 
     public enum Kind

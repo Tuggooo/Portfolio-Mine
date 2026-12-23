@@ -11,6 +11,7 @@ import org.eclipse.core.databinding.validation.ValidationStatus;
 import org.eclipse.core.runtime.IStatus;
 
 import name.abuchen.portfolio.model.Client;
+import name.abuchen.portfolio.model.Leverage;
 import name.abuchen.portfolio.model.Portfolio;
 import name.abuchen.portfolio.model.PortfolioTransaction;
 import name.abuchen.portfolio.model.PortfolioTransaction.Type;
@@ -33,7 +34,7 @@ public abstract class AbstractSecurityTransactionModel extends AbstractModel
     public enum Properties
     {
         portfolio, security, account, date, time, shares, quote, grossValue, exchangeRate, inverseExchangeRate, //
-        convertedGrossValue, forexFees, fees, forexTaxes, taxes, total, note, exchangeRateCurrencies, //
+        convertedGrossValue, forexFees, fees, forexTaxes, taxes, total, leverage, margin, note, exchangeRateCurrencies, //
         inverseExchangeRateCurrencies, transactionCurrency, transactionCurrencyCode, securityCurrencyCode, //
         calculationStatus;
     }
@@ -55,6 +56,8 @@ public abstract class AbstractSecurityTransactionModel extends AbstractModel
     protected long forexTaxes;
     protected long taxes;
     protected long total;
+    protected BigDecimal leverage = BigDecimal.ONE;
+    protected long margin;
     protected String note;
     private IStatus calculationStatus = ValidationStatus.ok();
 
@@ -98,6 +101,8 @@ public abstract class AbstractSecurityTransactionModel extends AbstractModel
         setForexTaxes(0);
         setNote(null);
         setTime(PresetValues.getTime());
+        applyPortfolioDefaultLeverage();
+        setMargin(0);
     }
 
     protected void fillFromTransaction(PortfolioTransaction transaction)
@@ -111,6 +116,12 @@ public abstract class AbstractSecurityTransactionModel extends AbstractModel
         this.shares = transaction.getShares();
         this.total = transaction.getAmount();
         this.note = transaction.getNote();
+        this.leverage = transaction.isLeveraged()
+                        ? BigDecimal.valueOf(transaction.getLeverageHundredths()).movePointLeft(2)
+                        : portfolioDefaultLeverage();
+        this.margin = transaction.getMargin();
+        if (this.margin == 0)
+            this.margin = Leverage.marginFromNotional(this.total, leverageHundredths());
 
         // will be overwritten if forex data exists
         this.exchangeRate = BigDecimal.ONE;
@@ -189,6 +200,34 @@ public abstract class AbstractSecurityTransactionModel extends AbstractModel
                             exchangeRate));
         }
 
+        transaction.setLeverageHundredths(leverageHundredths());
+        transaction.setMargin(Leverage.isLeveraged(leverageHundredths()) ? margin : 0);
+    }
+
+    private int leverageHundredths()
+    {
+        if (leverage == null)
+            return 0;
+        return Leverage.clamp(leverage.movePointRight(2).setScale(0, java.math.RoundingMode.HALF_UP).intValue());
+    }
+
+    private BigDecimal portfolioDefaultLeverage()
+    {
+        if (portfolio != null && Leverage.isLeveraged(portfolio.getDefaultLeverageHundredths()))
+            return BigDecimal.valueOf(portfolio.getDefaultLeverageHundredths()).movePointLeft(2);
+        return BigDecimal.ONE;
+    }
+
+    private void applyPortfolioDefaultLeverage()
+    {
+        firePropertyChange(Properties.leverage.name(), this.leverage, this.leverage = portfolioDefaultLeverage());
+        updateSuggestedMargin();
+    }
+
+    private void updateSuggestedMargin()
+    {
+        long suggested = Leverage.marginFromNotional(total, leverageHundredths());
+        firePropertyChange(Properties.margin.name(), this.margin, this.margin = suggested);
     }
 
     @Override
@@ -249,6 +288,9 @@ public abstract class AbstractSecurityTransactionModel extends AbstractModel
     public void setPortfolio(Portfolio portfolio)
     {
         firePropertyChange(Properties.portfolio.name(), this.portfolio, this.portfolio = portfolio);
+
+        if (!hasSource())
+            applyPortfolioDefaultLeverage();
 
         if (security != null)
         {
@@ -591,6 +633,30 @@ public abstract class AbstractSecurityTransactionModel extends AbstractModel
     public void triggerTotal(long total)
     {
         firePropertyChange(Properties.total.name(), this.total, this.total = total);
+        if (!hasSource() || margin == 0)
+            updateSuggestedMargin();
+    }
+
+    public BigDecimal getLeverage()
+    {
+        return leverage;
+    }
+
+    public void setLeverage(BigDecimal leverage)
+    {
+        var newValue = leverage == null || leverage.compareTo(BigDecimal.ONE) < 0 ? BigDecimal.ONE : leverage;
+        firePropertyChange(Properties.leverage.name(), this.leverage, this.leverage = newValue);
+        updateSuggestedMargin();
+    }
+
+    public long getMargin()
+    {
+        return margin;
+    }
+
+    public void setMargin(long margin)
+    {
+        firePropertyChange(Properties.margin.name(), this.margin, this.margin = Math.max(0, margin));
     }
 
     public String getNote()

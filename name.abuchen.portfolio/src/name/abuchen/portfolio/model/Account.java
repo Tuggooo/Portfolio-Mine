@@ -15,6 +15,7 @@ public class Account implements TransactionOwner<AccountTransaction>, Investment
     private String currencyCode = CurrencyUnit.EUR;
     private String note;
     private boolean isRetired = false;
+    private CashflowRole cashflowRole = CashflowRole.HOLDING;
 
     private List<AccountTransaction> transactions = new ArrayList<>();
 
@@ -100,6 +101,17 @@ public class Account implements TransactionOwner<AccountTransaction>, Investment
     public void setRetired(boolean isRetired)
     {
         this.isRetired = isRetired;
+        this.updatedAt = Instant.now();
+    }
+
+    public CashflowRole getCashflowRole()
+    {
+        return cashflowRole != null ? cashflowRole : CashflowRole.HOLDING;
+    }
+
+    public void setCashflowRole(CashflowRole cashflowRole)
+    {
+        this.cashflowRole = cashflowRole != null ? cashflowRole : CashflowRole.HOLDING;
         this.updatedAt = Instant.now();
     }
 

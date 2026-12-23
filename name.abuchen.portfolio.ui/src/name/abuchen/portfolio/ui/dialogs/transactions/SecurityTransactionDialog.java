@@ -194,6 +194,18 @@ public class SecurityTransactionDialog extends AbstractTransactionDialog // NOSO
                         model().getType() != PortfolioTransaction.Type.DELIVERY_OUTBOUND);
         total.bindCurrency(Properties.transactionCurrencyCode.name());
 
+        Input leverage = null;
+        Input margin = null;
+        if (model() instanceof BuySellModel)
+        {
+            leverage = new Input(editArea, Messages.ColumnLeverage);
+            leverage.bindBigDecimal(Properties.leverage.name(), "0.00"); //$NON-NLS-1$
+
+            margin = new Input(editArea, Messages.ColumnMargin);
+            margin.bindValue(Properties.margin.name(), Messages.ColumnMargin, Values.Amount, false);
+            margin.bindCurrency(Properties.transactionCurrencyCode.name());
+        }
+
         // note
 
         Label lblNote = new Label(editArea, SWT.LEFT);
@@ -212,7 +224,10 @@ public class SecurityTransactionDialog extends AbstractTransactionDialog // NOSO
 
         int width = amountWidth(grossValue.value);
         int currencyWidth = currencyWidth(grossValue.currency);
-        int labelWidth = widest(securities.label, portfolio.label, dateTime.label, shares.label, lblNote);
+        int labelWidth = leverage != null
+                        ? widest(securities.label, portfolio.label, dateTime.label, shares.label, leverage.label,
+                                        margin.label, lblNote)
+                        : widest(securities.label, portfolio.label, dateTime.label, shares.label, lblNote);
 
         var factory = startingWith(securities.value.getControl(), securities.label).suffix(securities.currency)
                         .thenBelow(portfolio.value.getControl()).label(portfolio.label);
@@ -247,10 +262,20 @@ public class SecurityTransactionDialog extends AbstractTransactionDialog // NOSO
                         // taxes
                         .thenBelow(taxes.value).width(width).label(taxes.label).suffix(taxes.currency)
                         // total
-                        .thenBelow(total.value).width(width).label(total.label).suffix(total.currency)
-                        // note
-                        .thenBelow(valueNote).height(SWTHelper.lineHeight(valueNote) * 3)
-                        .left(securities.value.getControl()).right(total.value).label(lblNote);
+                        .thenBelow(total.value).width(width).label(total.label).suffix(total.currency);
+
+        if (leverage != null && margin != null)
+        {
+            startingWith(total.value).thenBelow(leverage.value).width(width).label(leverage.label)
+                            .thenBelow(margin.value).width(width).label(margin.label).suffix(margin.currency)
+                            .thenBelow(valueNote).height(SWTHelper.lineHeight(valueNote) * 3)
+                            .left(securities.value.getControl()).right(total.value).label(lblNote);
+        }
+        else
+        {
+            startingWith(total.value).thenBelow(valueNote).height(SWTHelper.lineHeight(valueNote) * 3)
+                            .left(securities.value.getControl()).right(total.value).label(lblNote);
+        }
 
         startingWith(fees.value).thenLeft(plusForexFees).thenLeft(forexFees.currency).width(currencyWidth)
                         .thenLeft(forexFees.value).width(width).thenLeft(forexFees.label);

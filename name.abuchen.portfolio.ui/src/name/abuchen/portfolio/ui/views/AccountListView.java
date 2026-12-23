@@ -31,6 +31,7 @@ import org.eclipse.swt.widgets.Display;
 
 import name.abuchen.portfolio.model.Account;
 import name.abuchen.portfolio.model.AccountTransaction;
+import name.abuchen.portfolio.model.CashflowRole;
 import name.abuchen.portfolio.model.Transaction;
 import name.abuchen.portfolio.money.Money;
 import name.abuchen.portfolio.money.MutableMoney;
@@ -47,6 +48,7 @@ import name.abuchen.portfolio.ui.util.LogoManager;
 import name.abuchen.portfolio.ui.util.SimpleAction;
 import name.abuchen.portfolio.ui.util.viewers.Column;
 import name.abuchen.portfolio.ui.util.viewers.ColumnEditingSupport;
+import name.abuchen.portfolio.ui.util.viewers.ListEditingSupport;
 import name.abuchen.portfolio.ui.util.viewers.ColumnEditingSupport.ModificationListener;
 import name.abuchen.portfolio.ui.util.viewers.ColumnViewerSorter;
 import name.abuchen.portfolio.ui.util.viewers.CopyPasteSupport;
@@ -213,6 +215,7 @@ public class AccountListView extends AbstractFinanceView implements Modification
         accountColumns.addColumn(defineAccountNameColumn());
         accountColumns.addColumn(defineAccountBalanceColumn());
         accountColumns.addColumn(defineCurrencyColumn());
+        accountColumns.addColumn(defineCashflowRoleColumn());
         accountColumns.addColumn(new LastTransactionDateColumn());
         accountColumns.addColumn(defineNotesColumn());
 
@@ -283,6 +286,23 @@ public class AccountListView extends AbstractFinanceView implements Modification
         return column;
     }
 
+    private Column defineCashflowRoleColumn()
+    {
+        var column = new Column("cashflowRole", Messages.ColumnCashflowRole, SWT.LEFT, 130); //$NON-NLS-1$
+        column.setLabelProvider(new ColumnLabelProvider()
+        {
+            @Override
+            public String getText(Object element)
+            {
+                return ((Account) element).getCashflowRole().toString();
+            }
+        });
+        var roles = List.of(CashflowRole.values());
+        column.setEditingSupport(new ListEditingSupport(Account.class, "cashflowRole", roles)); //$NON-NLS-1$
+        column.getEditingSupport().addListener(this);
+        return column;
+    }
+
     private Column defineNotesColumn()
     {
         var column = new NoteColumn();
@@ -335,6 +355,18 @@ public class AccountListView extends AbstractFinanceView implements Modification
                             markDirty();
                             resetInput();
                         }));
+
+        manager.add(new Separator());
+        for (var role : CashflowRole.values())
+        {
+            var action = new SimpleAction(role.toString(), a -> {
+                account.setCashflowRole(role);
+                markDirty();
+                resetInput();
+            });
+            action.setChecked(account.getCashflowRole() == role);
+            manager.add(action);
+        }
 
         var label = Messages.AccountMenuDelete;
         if (!account.getTransactions().isEmpty())

@@ -118,7 +118,7 @@ public class AccountTransactionDialog extends AbstractTransactionDialog // NOSON
             categories.value.setInput(type == AccountTransaction.Type.EXPENSE || type == AccountTransaction.Type.REMOVAL
                             ? name.abuchen.portfolio.model.CashflowCategory.expenseCategories()
                             : name.abuchen.portfolio.model.CashflowCategory.incomeCategories());
-            if (type == AccountTransaction.Type.REMOVAL)
+            if (type == AccountTransaction.Type.REMOVAL || type == AccountTransaction.Type.DEPOSIT)
                 categories.bindOptionalValue(Properties.category.name());
             else
                 categories.bindValue(Properties.category.name(), Messages.MsgMissingCashflowCategory);

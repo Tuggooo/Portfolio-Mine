@@ -109,4 +109,15 @@ public interface PPortfolioOrBuilder extends
    * <code>.google.protobuf.Timestamp updatedAt = 7;</code>
    */
   com.google.protobuf.TimestampOrBuilder getUpdatedAtOrBuilder();
+
+  /**
+   * <code>optional int32 defaultLeverageHundredths = 8;</code>
+   * @return Whether the defaultLeverageHundredths field is set.
+   */
+  boolean hasDefaultLeverageHundredths();
+  /**
+   * <code>optional int32 defaultLeverageHundredths = 8;</code>
+   * @return The defaultLeverageHundredths.
+   */
+  int getDefaultLeverageHundredths();
 }

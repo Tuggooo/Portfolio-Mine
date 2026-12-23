@@ -231,7 +231,7 @@ public class AccountTransactionModel extends AbstractModel
     public boolean supportsCategory()
     {
         return type == AccountTransaction.Type.EXPENSE || type == AccountTransaction.Type.INCOME
-                        || type == AccountTransaction.Type.REMOVAL;
+                        || type == AccountTransaction.Type.REMOVAL || type == AccountTransaction.Type.DEPOSIT;
     }
 
     public void setSource(Account account, AccountTransaction transaction)

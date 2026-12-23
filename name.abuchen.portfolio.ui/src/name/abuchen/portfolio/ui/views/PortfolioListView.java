@@ -31,6 +31,7 @@ import org.eclipse.swt.widgets.Control;
 import org.eclipse.swt.widgets.Display;
 
 import name.abuchen.portfolio.model.Account;
+import name.abuchen.portfolio.model.Leverage;
 import name.abuchen.portfolio.model.Portfolio;
 import name.abuchen.portfolio.money.CurrencyConverter;
 import name.abuchen.portfolio.money.CurrencyConverterImpl;
@@ -51,6 +52,7 @@ import name.abuchen.portfolio.ui.util.viewers.ColumnEditingSupport;
 import name.abuchen.portfolio.ui.util.viewers.ColumnEditingSupport.ModificationListener;
 import name.abuchen.portfolio.ui.util.viewers.ColumnViewerSorter;
 import name.abuchen.portfolio.ui.util.viewers.CopyPasteSupport;
+import name.abuchen.portfolio.ui.util.viewers.LeverageEditingSupport;
 import name.abuchen.portfolio.ui.util.viewers.ListEditingSupport;
 import name.abuchen.portfolio.ui.util.viewers.ShowHideColumnHelper;
 import name.abuchen.portfolio.ui.views.columns.AttributeColumn;
@@ -235,6 +237,19 @@ public class PortfolioListView extends AbstractFinanceView implements Modificati
         Collections.sort(modifiableAccountList, new Account.ByName());
         new ListEditingSupport(Portfolio.class, "referenceAccount", modifiableAccountList) //$NON-NLS-1$
                         .addListener(this).attachTo(column);
+        portfolioColumns.addColumn(column);
+
+        column = new Column("defaultLeverage", Messages.ColumnDefaultLeverage, SWT.RIGHT, 80); //$NON-NLS-1$
+        column.setLabelProvider(new ColumnLabelProvider()
+        {
+            @Override
+            public String getText(Object element)
+            {
+                return Leverage.format(((Portfolio) element).getDefaultLeverageHundredths());
+            }
+        });
+        ColumnViewerSorter.create(o -> ((Portfolio) o).getDefaultLeverageHundredths()).attachTo(column);
+        new LeverageEditingSupport().addListener(this).attachTo(column);
         portfolioColumns.addColumn(column);
 
         column = new Column("volume", Messages.ColumnVolumeOfSecurityDeposits, SWT.RIGHT, 100); //$NON-NLS-1$
