@@ -1,8 +1,8 @@
 # Portfolio Tracker Max
 
-Portfolio Tracker Max is a Windows desktop app for tracking investments, cash accounts, rent, and portfolio performance.
+Portfolio Tracker Max is a Windows desktop app for tracking investments, cash accounts, rent, monthly expenses and income, and portfolio performance.
 
-It is a personal edition of [Portfolio Performance](https://www.portfolio-performance.info). The interface opens in English.
+It is a personal edition of [Portfolio Performance](https://www.portfolio-performance.info). The interface opens in English, with a piano-black dark theme.
 
 <p align="center">
   <img src="docs/screenshots/logo.png" alt="Portfolio Tracker Max logo" width="128">
@@ -13,7 +13,9 @@ It is a personal edition of [Portfolio Performance](https://www.portfolio-perfor
 - Rent income, booked as its own transaction type
 - An Achievements view under Reports
 - Trading 212 CSV import under **File > Import > Trading 212 (CSV)**
-- The Portfolio Tracker Max name, icon, and a simpler visual style
+- An Expenses & Income view under Reports, with monthly totals, deposits, realized trades, and category and place charts
+- Leverage and margin on trades, including a default leverage on the securities account
+- The Portfolio Tracker Max name and logo, an English interface, and a piano-black dark theme
 
 ## Install
 
@@ -43,6 +45,8 @@ Payments shows dividends, interest, and monthly rent. City Apartment in the samp
 Achievements tracks milestones such as the first deposit, the first purchase, and the first rent payment.
 
 <img src="docs/screenshots/achievements.png" alt="Achievements view" width="800">
+
+Expenses & Income, under Reports, shows monthly income, expenses, deposits, realized trades, and leveraged trades. Charts break expenses down by category and place.
 
 ## Import a Trading 212 export
 
