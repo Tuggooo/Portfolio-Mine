@@ -124,6 +124,11 @@ public class InsertAction implements ImportAction
                     existingTransaction.setSource(t.getSource());
                     existingTransaction.setShares(t.getShares());
                     existingTransaction.setAmount(t.getAmount());
+                    if (existingTransaction instanceof PortfolioTransaction existingPortfolioTransaction)
+                    {
+                        existingPortfolioTransaction.setLeverageHundredths(t.getLeverageHundredths());
+                        existingPortfolioTransaction.setMargin(t.getMargin());
+                    }
                     existingTransaction.clearUnits();
                     t.getUnits().forEach(existingTransaction::addUnit);
 
@@ -155,6 +160,8 @@ public class InsertAction implements ImportAction
             delivery.setNote(t.getNote());
             delivery.setSource(t.getSource());
             delivery.setShares(t.getShares());
+            delivery.setLeverageHundredths(t.getLeverageHundredths());
+            delivery.setMargin(t.getMargin());
             delivery.addUnits(t.getUnits());
 
             return process(delivery, portfolio);

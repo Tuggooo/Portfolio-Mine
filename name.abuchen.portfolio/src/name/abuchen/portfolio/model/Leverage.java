@@ -86,7 +86,11 @@ public final class Leverage
 
             var name = portfolio.getName();
             if (name != null && name.toLowerCase(Locale.ROOT).contains("cfd")) //$NON-NLS-1$
+            {
+                var updatedAt = portfolio.getUpdatedAt();
                 portfolio.setDefaultLeverageHundredths(CFD_DEFAULT);
+                portfolio.setUpdatedAt(updatedAt);
+            }
         }
     }
 }

@@ -36,7 +36,11 @@ public enum CashflowRole
         }
 
         for (Account account : client.getAccounts())
+        {
+            var updatedAt = account.getUpdatedAt();
             account.setCashflowRole(suggest(account, portfolioCash));
+            account.setUpdatedAt(updatedAt);
+        }
     }
 
     static CashflowRole suggest(Account account, Set<Account> portfolioCash)
