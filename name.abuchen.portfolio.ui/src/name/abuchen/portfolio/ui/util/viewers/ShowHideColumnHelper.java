@@ -50,6 +50,7 @@ import name.abuchen.portfolio.ui.util.ContextMenu;
 import name.abuchen.portfolio.ui.util.LabelOnly;
 import name.abuchen.portfolio.ui.util.SimpleAction;
 import name.abuchen.portfolio.ui.util.action.MenuContribution;
+import name.abuchen.portfolio.ui.util.swt.ThemeChrome;
 import name.abuchen.portfolio.ui.util.viewers.Column.CacheInvalidationListener;
 import name.abuchen.portfolio.util.TextUtil;
 
@@ -883,6 +884,8 @@ public class ShowHideColumnHelper implements IMenuListener, ConfigurationStoreOw
                 }
             });
         }
+
+        ThemeChrome.apply(policy.getViewer().getControl());
     }
 
     private void createFromColumnConfig(String config)

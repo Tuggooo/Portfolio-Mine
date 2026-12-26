@@ -600,6 +600,7 @@ public class Messages extends NLS
     public static String LabelAddDeposit;
     public static String LabelAdditionsAndModifications;
     public static String LabelAdhocFilter;
+    public static String LabelAssignQuoteFeeds;
     public static String LabelAfterTaxAndFees;
     public static String LabelAggregation;
     public static String LabelAggregationDaily;
@@ -626,6 +627,9 @@ public class Messages extends NLS
     public static String LabelBenchmarks;
     public static String LabelBiggerSize;
     public static String LabelBlueGrayOrange;
+    public static String LabelBudget;
+    public static String LabelBudgetRemaining;
+    public static String LabelBudgetSpent;
     public static String LabelCapitalGains;
     public static String LabelCapitalGainsMethod;
     public static String LabelCategoryOtherMovements;
@@ -685,6 +689,7 @@ public class Messages extends NLS
     public static String LabelClientFilterNew;
     public static String LabelClientFilterNoCustomFilterExisting;
     public static String LabelClose;
+    public static String LabelClosePosition;
     public static String LabelCoinGeckoCoinId;
     public static String LabelCoinGeckoCoinIdHint;
     public static String LabelCollapse;
@@ -762,6 +767,9 @@ public class Messages extends NLS
     public static String LabelExpensesAndIncomeSelectStartYear;
     public static String LabelExpensesAndIncomeSummary;
     public static String LabelRealizedTrades;
+    public static String LabelReconciliation;
+    public static String LabelRecurringBookDue;
+    public static String LabelRecurringCash;
     public static String LabelRealizedLeveragedTrades;
     public static String LabelExport;
     public static String LabelFees;
@@ -777,6 +785,9 @@ public class Messages extends NLS
     public static String LabelFIREWidget;
     public static String LabelFirstDayOfWeek;
     public static String LabelFontSize;
+    public static String LabelFundingAndInterest;
+    public static String LabelFundingPaid;
+    public static String LabelFundingReceived;
     public static String LabelFormatJSON;
     public static String LabelFullClassification;
     public static String LabelGreenGrayRed;
@@ -836,6 +847,7 @@ public class Messages extends NLS
     public static String LabelLayoutRelevant;
     public static String LabelLevelNameNumber;
     public static String LabelLevelNumber;
+    public static String LabelLeverageDashboard;
     public static String LabelMaxDrawdown;
     public static String LabelMaxDrawdownChart;
     public static String LabelMaxDrawdownDuration;
@@ -849,11 +861,16 @@ public class Messages extends NLS
     public static String LabelMissingQuotes;
     public static String LabelMissingQuotes_Decsription;
     public static String LabelMobileApp;
+    public static String LabelMonthlyBudget;
     public static String LabelMonthlyPNTransfers;
     public static String LabelMonthsAgo;
     public static String LabelMore;
     public static String LabelNamePlusCopy;
     public static String LabelNet;
+    public static String LabelNetWorth;
+    public static String LabelNetWorthCash;
+    public static String LabelNetWorthSecurities;
+    public static String LabelNetWorthSummary;
     public static String LabelNewClassification;
     public static String LabelNewFieldByType;
     public static String LabelNewTaxonomy;
@@ -887,6 +904,13 @@ public class Messages extends NLS
     public static String LabelPaymentsUseConsolidateRetired;
     public static String LabelPerformanceCalculation;
     public static String LabelPerformanceChart;
+    public static String LabelPerformanceOverviewInvestments;
+    public static String LabelPerformanceOverviewMonthChange;
+    public static String LabelPerformanceOverviewTotalAssets;
+    public static String LabelPerformanceOverviewChartTitle;
+    public static String LabelPerformanceOverviewChartPeriod;
+    public static String LabelPerformanceOverviewChartChange;
+    public static String LabelPerformanceOverviewChartEmpty;
     public static String LabelPerformanceIRR;
     public static String LabelPerformanceMetric;
     public static String LabelPerformanceTTWROR;
@@ -1164,6 +1188,7 @@ public class Messages extends NLS
     public static String MsgAccountToMissing;
     public static String MsgAuthenticationExpired;
     public static String MsgCheckMissingTickerSymbol;
+    public static String MsgClosePositionConfirm;
     public static String MsgConfirmInstall;
     public static String MsgCreateTransactionsAutomaticallyUponOpening;
     public static String MsgDateIsInTheFuture;
@@ -1224,6 +1249,7 @@ public class Messages extends NLS
     public static String MsgPortfolioMustBeDifferent;
     public static String MsgPortfolioToMissing;
     public static String MsgPreviousStockSplit;
+    public static String MsgRecurringBooked;
     public static String MsgRateLimitExceeded;
     public static String MsgRateLimitExceededAndRetrying;
     public static String MsgRestartRequiredAfterGUIReset;

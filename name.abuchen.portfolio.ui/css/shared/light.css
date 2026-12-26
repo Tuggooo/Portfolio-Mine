@@ -1,8 +1,63 @@
 
-/* Common LIGHT styles — Apple-like light surfaces */
+/* Common LIGHT styles — same structure as dark, light surfaces */
+
+Shell,
+.MTrimmedWindow,
+.MTrimBar,
+.MPartSashContainer,
+.MPartStack,
+.MPart,
+Composite,
+ScrolledComposite,
+CTabFolder,
+CTabFolder Canvas,
+ToolBar,
+CoolBar,
+Sash,
+Group,
+Label,
+CLabel,
+Link,
+Button {
+	background-color: #F5F5F7;
+	color: #1D1D1F;
+}
+
+.MTrimmedWindow,
+.MTrimBar {
+	background-color: #EFEFF4;
+	color: #1D1D1F;
+}
+
+Menu,
+MenuItem {
+	background-color: #F5F5F7;
+	color: #1D1D1F;
+}
+
+Text,
+Combo,
+List,
+Spinner,
+CCombo,
+StyledText {
+	background-color: #FFFFFF;
+	color: #1D1D1F;
+}
 
 .MPart Composite,
-.MPart Label {
+.MPart Composite > *,
+.MPart Composite > * > *,
+.MPart Label,
+.MPart Table,
+.MPart Tree,
+.MPart Browser,
+.MPart ViewForm,
+.MPart Sash,
+.MPart Button,
+.MPart Group,
+.MPart SashForm,
+.MPart ScrolledComposite {
 	background-color: #F5F5F7;
 	color: #1D1D1F;
 }
@@ -52,14 +107,14 @@ CTabItem:selected {
 }
 
 .MPart .sidebarBorder {
-	background-color: #E5E5EA;
+	background-color: #D2D2D7;
 }
 
 .tooltip Label,
 .tooltip Composite,
 .tooltip Text {
 	color: #1D1D1F;
-	background-color: #F2F2F7;
+	background-color: #FFFFFF;
 }
 
 .hoverbutton Shell,
@@ -79,7 +134,7 @@ CTabItem:selected {
 .dashboard Label,
 .dashboard StyledLabel,
 .dashboard ImageHyperlink {
-	background-color: #FFFFFF;
+	background-color: #F5F5F7;
 }
 
 Table,
@@ -267,6 +322,7 @@ ColorPalette {
 
 * {
 	font-family: "Segoe UI", "#systemfont";
+	font-size: 13px;
 }
 
 .heading1 {
@@ -283,6 +339,52 @@ ColorPalette {
 
 .kpi {
 	font-family: "Segoe UI", "#systemfont";
-	font-weight: normal;
+	font-weight: bold;
 	color: #1D1D1F;
+}
+
+.kpi-label {
+	font-family: "Segoe UI", "#systemfont";
+	font-size: 12px;
+	color: #6E6E73;
+}
+
+.MPart .overview-page,
+.MPart .overview-page Composite {
+	background-color: #F5F5F7;
+	color: #1D1D1F;
+}
+
+.MPart Composite.overview-card,
+.MPart Composite.overview-card Label,
+.MPart Composite.overview-card Canvas,
+.MPart Composite.theme-card,
+.MPart Composite.theme-card Composite,
+.MPart Composite.theme-card Label,
+.MPart Composite.theme-card Canvas,
+.MPart Composite.theme-card Table,
+.MPart Composite.theme-card Tree {
+	background-color: #FFFFFF;
+	color: #1D1D1F;
+}
+
+.MPart Composite.overview-card Label.kpi-label,
+.MPart Composite.theme-card Label.kpi-label {
+	color: #6E6E73;
+}
+
+.dashboard Composite.theme-card,
+.dashboard Composite.theme-card Composite,
+.dashboard Composite.theme-card Label,
+.dashboard Composite.theme-card Canvas,
+.dashboard Composite.theme-card Table,
+.dashboard Composite.theme-card Tree {
+	background-color: #FFFFFF;
+	color: #1D1D1F;
+}
+
+Table,
+Tree {
+	font-family: "Segoe UI", "#systemfont";
+	font-size: 13px;
 }

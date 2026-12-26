@@ -148,7 +148,10 @@ public class DataSeriesCache
         finally
         {
             if (!warnings.isEmpty())
-                PortfolioPlugin.log(warnings);
+            {
+                for (var warning : warnings)
+                    PortfolioPlugin.log(warning.getMessage());
+            }
         }
     }
 

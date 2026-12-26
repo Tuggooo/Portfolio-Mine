@@ -838,6 +838,7 @@ public final class Security implements Attributable, InvestmentVehicle
             account.getTransactions().stream() //
                             .filter(t -> this.equals(t.getSecurity()))
                             .filter(t -> t.getType() == AccountTransaction.Type.INTEREST
+                                            || t.getType() == AccountTransaction.Type.INTEREST_CHARGE
                                             || t.getType() == AccountTransaction.Type.DIVIDENDS
                                             || t.getType() == AccountTransaction.Type.RENT
                                             || t.getType() == AccountTransaction.Type.TAXES

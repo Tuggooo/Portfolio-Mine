@@ -345,6 +345,15 @@ public class Messages extends NLS
     public static String PDFMsgExtracingFiles;
     public static String PDFMsgFileNotSupported;
     public static String QuoteFeedManual;
+    public static String CardCSVLabel;
+    public static String CardCSVMsgFileNotSupported;
+    public static String CardCSVMsgUnsupportedType;
+    public static String CryptoComCSVLabel;
+    public static String CryptoComCSVMsgFileNotSupported;
+    public static String CryptoComCSVMsgSkippedJournal;
+    public static String GateCSVLabel;
+    public static String GateCSVMsgFileNotSupported;
+    public static String ImportMsgAlreadyImported;
     public static String TradeRepublicCSVLabel;
     public static String TradeRepublicCSVMsgFileNotSupported;
     public static String TradeRepublicCSVMsgSkippedCoveredByOtherLines;

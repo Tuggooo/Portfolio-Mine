@@ -133,7 +133,7 @@ public class Preference2EnvAddon
     public void setSharesPrecision(
                     @Preference(value = UIConstants.Preferences.FORMAT_SHARES_DIGITS) int sharesPrecision)
     {
-        FormatHelper.setSharesDisplayPrecision(sharesPrecision);
+        FormatHelper.setSharesDisplayPrecision(Math.max(sharesPrecision, 4));
     }
 
     @Inject

@@ -83,6 +83,8 @@ public class ClientInput
     private List<Runnable> disposeJobs = new ArrayList<>();
     private List<ClientInputListener> listeners = new ArrayList<>();
 
+    private static final int BACKGROUND_RECALC_DELAY_MS = 750;
+
     private final Object pendingLock = new Object();
     private boolean pendingDirty;
     private boolean pendingRecalculate;
@@ -163,10 +165,16 @@ public class ClientInput
         {
             pendingRecalculate |= recalculate;
             if (pendingDirty)
-                return; // asyncExec already queued; it will pick up the merged state
+                return; // delayed apply already queued; it will pick up the merged state
             pendingDirty = true;
         }
-        Display.getDefault().asyncExec(this::applyPendingDirty);
+        // Quote updates mark the client dirty from a background thread in bursts.
+        // Coalesce those recalculations so the active report is not rebuilt every few hundred ms.
+        var display = Display.getDefault();
+        display.asyncExec(() -> {
+            if (!display.isDisposed())
+                display.timerExec(BACKGROUND_RECALC_DELAY_MS, this::applyPendingDirty);
+        });
     }
 
     private void applyPendingDirty()

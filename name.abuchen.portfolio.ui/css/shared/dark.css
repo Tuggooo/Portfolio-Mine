@@ -2,8 +2,6 @@
 /* Common DARK styles — piano black surfaces */
 
 Shell,
-.MTrimmedWindow,
-.MTrimBar,
 .MPartSashContainer,
 .MPartStack,
 .MPart,
@@ -20,13 +18,19 @@ CLabel,
 Link,
 Button {
 	background-color: #050505;
-	color: #F5F5F7;
+	color: #F2F2F7;
+}
+
+.MTrimmedWindow,
+.MTrimBar {
+	background-color: #0A0A0A;
+	color: #F2F2F7;
 }
 
 Menu,
 MenuItem {
-	background-color: #0A0A0A;
-	color: #F5F5F7;
+	background-color: #0C0C0C;
+	color: #F2F2F7;
 }
 
 Text,
@@ -35,15 +39,23 @@ List,
 Spinner,
 CCombo,
 StyledText {
-	background-color: #0A0A0A;
-	color: #F5F5F7;
+	background-color: #0C0C0C;
+	color: #F2F2F7;
 }
 
 .MPartStack {
     padding: 0px;
 	swt-unselected-tabs-color: #050505 #0A0A0A #050505 100% 100%;
 	swt-selected-tab-fill: #0A0A0A #050505 100% 100%;
-	swt-unselected-hot-tab-color-background: #141414;
+	swt-unselected-hot-tab-color-background: #1C1C1E;
+}
+
+CTabItem {
+	color: #98989D;
+}
+
+CTabItem:selected {
+	color: #F2F2F7;
 }
 
 .MPartStack.active {
@@ -73,52 +85,52 @@ CTabFolder {
 .MPart SashForm,
 .MPart ScrolledComposite {
 	background-color: #050505;
-	color: #F5F5F7;
+	color: #F2F2F7;
 }
 
 .MPart .sidebar,
 .MPart .sidebar Label {
-	color: #F5F5F7;
+	color: #F2F2F7;
 	background-color: #0A0A0A;
 	selection-color: #FFFFFF;
 	selection-background-color: #0A84FF;
 }
 
 .MPart .sidebarBorder {
-	background-color: #1A1A1A;
+	background-color: #2C2C2E;
 }
 
 .tooltip Label,
 .tooltip Composite,
 .tooltip Text {
-	color: #F5F5F7;
-	background-color: #0A0A0A;
+	color: #F2F2F7;
+	background-color: #1C1C1E;
 }
 
 .hoverbutton Shell,
 .hoverbutton ImageHyperlink {
-	background-color: #0A0A0A;
+	background-color: #1C1C1E;
 }
 
 .chart {
 	background-color: #050505;
-	axis-color: #8E8E93;
-	grid-color: #1A1A1A;
-	highlight-color: #F5F5F7;
+	axis-color: #98989D;
+	grid-color: #2C2C2E;
+	highlight-color: #F2F2F7;
 	measurement-color: #0A84FF;
 }
 
 Table,
 Tree {
 	background-color: #050505;
-	color: #F5F5F7;
+	color: #F2F2F7;
 	swt-lines-visible: false;
 }
 
 CustomColors {
-	default-foreground: #F5F5F7;
+	default-foreground: #F2F2F7;
 	default-background: #050505;
-	chip-background: #1A1A1A;
+	chip-background: #1C1C1E;
 	warning-foreground: #FFD60A;
 	warning-background: #3A3420;
 	red-background: #FF453A;
@@ -126,7 +138,7 @@ CustomColors {
 
 	red-foreground: #FF6961;
 	green-foreground: #30D158;
-	gray-foreground: #8E8E93;
+	gray-foreground: #98989D;
 	
 	hyperlink: #0A84FF;
 }
@@ -285,22 +297,76 @@ ColorPalette {
 
 * {
 	font-family: "Segoe UI", "#systemfont";
+	font-size: 13px;
 }
 
 .heading1 {
 	font-family: "Segoe UI", "#org.eclipse.jface.headerfont";
 	font-weight: bold;
-	color: #F5F5F7;
+	color: #F2F2F7;
 }
 
 .heading2 {
 	font-family: "Segoe UI", "#systemfont";
 	font-weight: bold;
-	color: #F5F5F7;
+	color: #F2F2F7;
 }
 
 .kpi {
 	font-family: "Segoe UI", "#systemfont";
-	font-weight: normal;
-	color: #F5F5F7;
+	font-weight: bold;
+	color: #F2F2F7;
+}
+
+.kpi-label {
+	font-family: "Segoe UI", "#systemfont";
+	font-size: 12px;
+	color: #98989D;
+}
+
+.MPart .overview-page,
+.MPart .overview-page Composite {
+	background-color: #050505;
+	color: #F2F2F7;
+}
+
+.MPart Composite.overview-card,
+.MPart Composite.overview-card Label,
+.MPart Composite.overview-card Canvas,
+.MPart Composite.theme-card,
+.MPart Composite.theme-card Composite,
+.MPart Composite.theme-card Label,
+.MPart Composite.theme-card Canvas,
+.MPart Composite.theme-card Table,
+.MPart Composite.theme-card Tree {
+	background-color: #1C1C1E;
+	color: #F2F2F7;
+}
+
+.MPart Composite.overview-card Label.kpi-label,
+.MPart Composite.theme-card Label.kpi-label {
+	color: #98989D;
+}
+
+.dashboard,
+.dashboard Composite {
+	background-color: #050505;
+}
+
+.dashboard Composite.theme-card,
+.dashboard Composite.theme-card Composite,
+.dashboard Composite.theme-card Label,
+.dashboard Composite.theme-card Canvas,
+.dashboard Composite.theme-card Table,
+.dashboard Composite.theme-card Tree {
+	background-color: #1C1C1E;
+	color: #F2F2F7;
+}
+
+Table,
+Tree {
+	font-family: "Segoe UI", "#systemfont";
+	font-size: 13px;
+	background-color: #050505;
+	color: #F2F2F7;
 }

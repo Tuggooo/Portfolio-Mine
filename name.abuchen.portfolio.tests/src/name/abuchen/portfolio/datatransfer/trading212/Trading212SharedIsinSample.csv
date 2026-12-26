@@ -1,0 +1,3 @@
+Action,Time (UTC),ISIN,Ticker,Name,Notes,ID,No. of shares,Price / share,Currency (Price / share),Exchange rate,Result,Currency (Result),Total,Currency (Total)
+Market buy,2026-12-03 11:47:57+00:00,LU0411078552,DBPG,"Xtrackers S&P 500 2x Leveraged Daily Swap (Acc)",,dbpg-1,0.0448850300,300.1000000000,EUR,1.00000000,,,13.47,EUR
+Market buy,2026-12-03 13:50:14+00:00,LU0411078552,XS2D,"Xtrackers S&P 500 2x Leveraged Daily Swap (Acc)",,xs2d-1,2.0457058600,325.5600000000,USD,1.00000000,,,666.00,USD

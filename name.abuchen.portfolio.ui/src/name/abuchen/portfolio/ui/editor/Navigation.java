@@ -44,10 +44,17 @@ import name.abuchen.portfolio.ui.views.AccountListView;
 import name.abuchen.portfolio.ui.views.AchievementsView;
 import name.abuchen.portfolio.ui.views.AllTransactionsView;
 import name.abuchen.portfolio.ui.views.ExpensesIncomeView;
+import name.abuchen.portfolio.ui.views.FundingReportView;
+import name.abuchen.portfolio.ui.views.LeverageDashboardView;
+import name.abuchen.portfolio.ui.views.MonthlyBudgetView;
+import name.abuchen.portfolio.ui.views.NetWorthView;
+import name.abuchen.portfolio.ui.views.ReconciliationView;
+import name.abuchen.portfolio.ui.views.RecurringCashView;
 import name.abuchen.portfolio.ui.views.BrowserTestView;
 import name.abuchen.portfolio.ui.views.GroupedAccountsListView;
 import name.abuchen.portfolio.ui.views.InvestmentPlanListView;
 import name.abuchen.portfolio.ui.views.PerformanceChartView;
+import name.abuchen.portfolio.ui.views.PerformanceOverviewView;
 import name.abuchen.portfolio.ui.views.PerformanceView;
 import name.abuchen.portfolio.ui.views.PortfolioListView;
 import name.abuchen.portfolio.ui.views.ReturnsVolatilityChartView;
@@ -481,6 +488,7 @@ public final class Navigation
         masterData.add(new Item(Messages.LabelPortfolios, Images.PORTFOLIO, PortfolioListView.class));
         masterData.add(new Item(Messages.LabelGroupedAccounts, Images.GROUPEDACCOUNTS, GroupedAccountsListView.class));
         masterData.add(new Item(Messages.LabelInvestmentPlans, Images.INVESTMENTPLAN, InvestmentPlanListView.class));
+        masterData.add(new Item(Messages.LabelRecurringCash, RecurringCashView.class));
         masterData.add(new Item(Messages.LabelAllTransactions, AllTransactionsView.class));
     }
 
@@ -496,9 +504,10 @@ public final class Navigation
         statementOfAssets.add(new Item(Messages.ClientEditorLabelChart, StatementOfAssetsHistoryView.class, true));
         statementOfAssets.add(new Item(Messages.ClientEditorLabelHoldings, HoldingsPieChartView.class, true));
 
-        Item performance = new Item(Messages.ClientEditorLabelPerformance, DashboardView.class, true);
+        Item performance = new Item(Messages.ClientEditorLabelPerformance, PerformanceOverviewView.class, true);
         section.add(performance);
 
+        performance.add(new Item(Messages.LabelDashboard, DashboardView.class, true));
         performance.add(new Item(Messages.ClientEditorPerformanceCalculation, PerformanceView.class));
         performance.add(new Item(Messages.ClientEditorLabelChart, PerformanceChartView.class, true));
         performance.add(new Item(Messages.ClientEditorLabelReturnsVolatility, ReturnsVolatilityChartView.class, true));
@@ -507,6 +516,11 @@ public final class Navigation
         performance.add(new Item(Messages.LabelTrades, TradeDetailsView.class));
         section.add(new Item(Messages.LabelAchievements, AchievementsView.class));
         section.add(new Item(Messages.LabelExpensesAndIncome, ExpensesIncomeView.class));
+        section.add(new Item(Messages.LabelNetWorth, NetWorthView.class));
+        section.add(new Item(Messages.LabelMonthlyBudget, MonthlyBudgetView.class));
+        section.add(new Item(Messages.LabelLeverageDashboard, LeverageDashboardView.class));
+        section.add(new Item(Messages.LabelFundingAndInterest, FundingReportView.class));
+        section.add(new Item(Messages.LabelReconciliation, ReconciliationView.class));
     }
 
     private void createTaxonomyDataSection(Client client)

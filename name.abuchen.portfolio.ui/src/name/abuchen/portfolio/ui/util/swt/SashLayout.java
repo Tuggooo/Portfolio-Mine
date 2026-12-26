@@ -259,13 +259,34 @@ public class SashLayout extends Layout
         List<Control> children = getChildren();
         if (children.size() != 2)
         {
-            // should not happen, but if previous error just create one element,
-            // render this one element fully
+            // Theme chrome may wrap the report body, which can briefly leave
+            // more than the two expected sash children. Prefer the wrapped
+            // report host plus the information pane so the table still fills.
+            Control wrapped = null;
+            for (Control child : children)
+            {
+                if (Boolean.TRUE.equals(child.getData("theme-card-host"))) //$NON-NLS-1$
+                    wrapped = child;
+            }
 
-            if (children.size() == 1)
+            if (wrapped != null && children.size() > 2)
+            {
+                Control pane = children.get(children.size() - 1);
+                if (pane == wrapped)
+                    pane = children.get(0);
+                children = new ArrayList<>();
+                children.add(wrapped);
+                children.add(pane);
+            }
+            else if (children.size() == 1)
+            {
                 children.get(0).setBounds(bounds);
-
-            return;
+                return;
+            }
+            else
+            {
+                return;
+            }
         }
 
         int availableSize = (isHorizontal ? bounds.width : bounds.height) - SASH_WIDTH;

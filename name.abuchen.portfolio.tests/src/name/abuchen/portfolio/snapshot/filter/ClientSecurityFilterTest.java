@@ -18,9 +18,11 @@ import name.abuchen.portfolio.junit.PortfolioBuilder;
 import name.abuchen.portfolio.junit.SecurityBuilder;
 import name.abuchen.portfolio.junit.TestCurrencyConverter;
 import name.abuchen.portfolio.model.Account;
+import name.abuchen.portfolio.model.AccountTransaction;
 import name.abuchen.portfolio.model.Client;
 import name.abuchen.portfolio.model.Security;
 import name.abuchen.portfolio.money.CurrencyUnit;
+import name.abuchen.portfolio.money.Money;
 import name.abuchen.portfolio.money.Values;
 import name.abuchen.portfolio.snapshot.PerformanceIndex;
 import name.abuchen.portfolio.util.Interval;
@@ -114,5 +116,53 @@ public class ClientSecurityFilterTest
 
         assertThat(all.getFinalAccumulatedPercentage(), is(filteredAll.getFinalAccumulatedPercentage()));
         assertThat(all.getDeltaPercentage(), is(filteredAll.getDeltaPercentage()));
+    }
+
+    @Test
+    public void testInterestLinkedToSecurityIsKeptForPerformance()
+    {
+        var interest = new AccountTransaction();
+        interest.setType(AccountTransaction.Type.INTEREST);
+        interest.setDateTime(LocalDate.parse("2017-01-15").atStartOfDay());
+        interest.setCurrencyCode(CurrencyUnit.EUR);
+        interest.setSecurity(securityEUR);
+        interest.setMonetaryAmount(Money.of(CurrencyUnit.EUR, Values.Amount.factorize(5)));
+        accountEUR.addTransaction(interest);
+
+        Client filtered = new ClientSecurityFilter(securityEUR).filter(client);
+
+        var types = filtered.getAccounts().get(0).getTransactions().stream().map(AccountTransaction::getType).toList();
+        assertThat(types.contains(AccountTransaction.Type.INTEREST), is(true));
+
+        List<Exception> warnings = new ArrayList<>();
+        TestCurrencyConverter converter = new TestCurrencyConverter();
+        Interval interval = Interval.of(LocalDate.parse("2015-12-31"), LocalDate.parse("2017-01-31"));
+
+        PerformanceIndex.forInvestment(client, converter, securityEUR, interval, warnings);
+        assertThat(warnings, empty());
+    }
+
+    @Test
+    public void testInterestChargeLinkedToSecurityIsKeptForPerformance()
+    {
+        var charge = new AccountTransaction();
+        charge.setType(AccountTransaction.Type.INTEREST_CHARGE);
+        charge.setDateTime(LocalDate.parse("2017-01-16").atStartOfDay());
+        charge.setCurrencyCode(CurrencyUnit.EUR);
+        charge.setSecurity(securityEUR);
+        charge.setMonetaryAmount(Money.of(CurrencyUnit.EUR, Values.Amount.factorize(2)));
+        accountEUR.addTransaction(charge);
+
+        Client filtered = new ClientSecurityFilter(securityEUR).filter(client);
+
+        var types = filtered.getAccounts().get(0).getTransactions().stream().map(AccountTransaction::getType).toList();
+        assertThat(types.contains(AccountTransaction.Type.INTEREST_CHARGE), is(true));
+
+        List<Exception> warnings = new ArrayList<>();
+        TestCurrencyConverter converter = new TestCurrencyConverter();
+        Interval interval = Interval.of(LocalDate.parse("2015-12-31"), LocalDate.parse("2017-01-31"));
+
+        PerformanceIndex.forInvestment(client, converter, securityEUR, interval, warnings);
+        assertThat(warnings, empty());
     }
 }

@@ -65,6 +65,7 @@ import name.abuchen.portfolio.ui.util.ContextMenu;
 import name.abuchen.portfolio.ui.util.DropDown;
 import name.abuchen.portfolio.ui.util.InfoToolTip;
 import name.abuchen.portfolio.ui.util.SimpleAction;
+import name.abuchen.portfolio.ui.util.swt.ThemeChrome;
 import name.abuchen.portfolio.ui.views.AbstractHistoricView;
 import name.abuchen.portfolio.ui.views.panes.HistoricalPricesDataQualityPane;
 import name.abuchen.portfolio.ui.views.panes.HistoricalPricesPane;
@@ -520,6 +521,7 @@ public class DashboardView extends AbstractHistoricView
             buildColumn(container, column);
 
         this.dashboardData.getStylingEngine().style(container);
+        ThemeChrome.decorateDashboard(container);
     }
 
     private Composite buildColumn(Composite composite, Dashboard.Column column)
@@ -527,7 +529,7 @@ public class DashboardView extends AbstractHistoricView
         Composite columnControl = new Composite(composite, SWT.NONE);
         columnControl.setData(column);
 
-        GridLayoutFactory.fillDefaults().numColumns(1).spacing(0, 0).applyTo(columnControl);
+        GridLayoutFactory.fillDefaults().numColumns(1).spacing(0, 8).applyTo(columnControl);
 
         addDropListener(columnControl);
 
@@ -869,6 +871,7 @@ public class DashboardView extends AbstractHistoricView
         getClient().touch();
         delegate.update();
         CollapsibleSectionWidget.applySectionVisibility(columnControl);
+        ThemeChrome.decorateDashboard(container);
         columnControl.layout(true);
         updateScrolledCompositeMinSize();
     }
@@ -880,6 +883,7 @@ public class DashboardView extends AbstractHistoricView
         getClient().touch();
 
         buildColumn(container, column);
+        ThemeChrome.decorateDashboard(container);
 
         container.layout(true);
         updateScrolledCompositeMinSize();
@@ -902,6 +906,7 @@ public class DashboardView extends AbstractHistoricView
         else
             c.moveAbove(referenceColumnControl);
 
+        ThemeChrome.decorateDashboard(container);
         container.layout(true);
         updateScrolledCompositeMinSize();
     }
@@ -918,6 +923,7 @@ public class DashboardView extends AbstractHistoricView
         getClient().touch();
 
         buildColumn(container, newColumn).moveBelow(columnControl);
+        ThemeChrome.decorateDashboard(container);
 
         container.layout(true);
         updateScrolledCompositeMinSize();

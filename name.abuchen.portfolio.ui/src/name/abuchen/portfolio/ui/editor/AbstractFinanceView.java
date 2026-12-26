@@ -35,6 +35,7 @@ import name.abuchen.portfolio.ui.util.Colors;
 import name.abuchen.portfolio.ui.util.ContextMenu;
 import name.abuchen.portfolio.ui.util.swt.SashLayout;
 import name.abuchen.portfolio.ui.util.swt.SashLayoutData;
+import name.abuchen.portfolio.ui.util.swt.ThemeChrome;
 import name.abuchen.portfolio.ui.views.panes.InformationPanePage;
 import name.abuchen.portfolio.util.TextUtil;
 
@@ -169,6 +170,7 @@ public abstract class AbstractFinanceView
     public final void createViewControl(Composite parent, boolean hideInformationPane)
     {
         top = new Composite(parent, SWT.NONE);
+        top.setBackground(ThemeChrome.pageBackground());
         // on windows, add a spacing line as tables
         // have white top and need a border
         int spacing = Platform.OS_WIN32.equals(Platform.getOS()) ? 1 : 0;
@@ -189,9 +191,11 @@ public abstract class AbstractFinanceView
         // via setRedraw or updateTitle) while the sash has only one child,
         // causing TreeColumnLayout to assert on partially initialized columns.
         sash.setLayoutDeferred(true);
+        Control body;
         try
         {
-            createBody(sash);
+            body = createBody(sash);
+            ThemeChrome.installReportChrome(sash, body);
             sashLayout = sl;
 
             pane = make(InformationPane.class);
@@ -221,6 +225,9 @@ public abstract class AbstractFinanceView
         actionToolBar.update(false);
 
         notifyViewCreationCompleted();
+        ThemeChrome.applyTables(top);
+        sash.layout(true, true);
+        top.layout(true, true);
     }
 
     public void flipPane()
@@ -249,13 +256,13 @@ public abstract class AbstractFinanceView
     private final Control createHeader(Composite parent)
     {
         Composite header = new Composite(parent, SWT.NONE);
-        header.setBackground(Colors.theme().defaultBackground());
+        header.setBackground(ThemeChrome.pageBackground());
 
         titleText = getDefaultTitle();
         title = new Label(header, SWT.NONE);
         title.setData(UIConstants.CSS.CLASS_NAME, UIConstants.CSS.HEADING1);
         title.setText(TextUtil.tooltip(titleText));
-        title.setForeground(Colors.SIDEBAR_TEXT);
+        title.setForeground(Colors.theme().defaultForeground());
         title.setBackground(header.getBackground());
 
         Composite wrapper = new Composite(header, SWT.NONE);
@@ -277,7 +284,7 @@ public abstract class AbstractFinanceView
         addButtons(actionToolBar);
 
         // layout
-        GridLayoutFactory.fillDefaults().numColumns(3).margins(5, 5).applyTo(header);
+        GridLayoutFactory.fillDefaults().numColumns(3).margins(12, 10).applyTo(header);
         GridDataFactory.fillDefaults().applyTo(title);
         GridDataFactory.fillDefaults().grab(true, false).align(SWT.END, SWT.CENTER).applyTo(wrapper);
         GridDataFactory.fillDefaults().applyTo(tb2);

@@ -89,7 +89,14 @@ import name.abuchen.portfolio.util.Interval;
                 {
                     warnings.add(new RuntimeException(MessageFormat.format(Messages.MsgDeltaWithoutAssets,
                                     Values.Amount.format(thisDelta),
-                                    date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM)))));
+                                    date.format(DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM))))
+                    {
+                        @Override
+                        public synchronized Throwable fillInStackTrace()
+                        {
+                            return this;
+                        }
+                    });
                 }
             }
             else

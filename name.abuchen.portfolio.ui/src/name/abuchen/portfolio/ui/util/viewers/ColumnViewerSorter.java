@@ -21,7 +21,9 @@ import org.eclipse.jface.viewers.Viewer;
 import org.eclipse.jface.viewers.ViewerColumn;
 import org.eclipse.jface.viewers.ViewerComparator;
 import org.eclipse.swt.SWT;
+import org.eclipse.swt.widgets.Table;
 import org.eclipse.swt.widgets.TableColumn;
+import org.eclipse.swt.widgets.Tree;
 import org.eclipse.swt.widgets.TreeColumn;
 import org.eclipse.swt.widgets.Widget;
 
@@ -317,10 +319,30 @@ public final class ColumnViewerSorter
                 throw new IllegalArgumentException("unsupported viewerColumn type " + viewerColumn); //$NON-NLS-1$
             }
 
-            if (columnIsCurrentlySorted)
-                setSorter(direction == SWT.DOWN ? SWT.UP : SWT.DOWN);
-            else
+            if (!columnIsCurrentlySorted)
                 setSorter(SWT.DOWN);
+            else if (direction == SWT.DOWN)
+                setSorter(SWT.UP);
+            else
+                clearSorter();
+        }
+
+        private void clearSorter()
+        {
+            if (viewerColumn instanceof TableViewerColumn tableViewerColumn)
+            {
+                Table table = tableViewerColumn.getColumn().getParent();
+                table.setSortColumn(null);
+                table.setSortDirection(SWT.NONE);
+            }
+            else if (viewerColumn instanceof TreeViewerColumn treeViewerColumn)
+            {
+                Tree tree = treeViewerColumn.getColumn().getParent();
+                tree.setSortColumn(null);
+                tree.setSortDirection(SWT.NONE);
+            }
+
+            columnViewer.setComparator(null);
         }
 
         private void setSorter(int direction)

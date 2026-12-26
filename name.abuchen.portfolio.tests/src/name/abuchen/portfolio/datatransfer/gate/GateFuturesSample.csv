@@ -1,0 +1,2 @@
+trade_id,order_id,contract,time_utc,side,contracts,quanto_multiplier,quantity,price,trade_value,fee,role,close_size,position_side
+gate-trade-1,order-1,MU/USDT,2026-12-21T15:14:38.000Z,buy,36,0.01,0.36,100.00,36.00,0.10,Taker,0,FUTURES_LONG

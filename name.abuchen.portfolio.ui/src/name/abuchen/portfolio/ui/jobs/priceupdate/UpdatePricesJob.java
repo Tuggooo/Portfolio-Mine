@@ -51,6 +51,7 @@ public class UpdatePricesJob extends AbstractClientJob
     }
 
     private static final int UI_PROGRESS_UPDATE_INTERVAL = 300;
+    private static final int MODEL_REFRESH_INTERVAL = 2000;
 
     private final Set<Target> target;
     private final Predicate<Security> filter;
@@ -154,11 +155,25 @@ public class UpdatePricesJob extends AbstractClientJob
         var jobs = groups.stream().map(group -> new RunTaskGroupJob(group.getKey(), group.getValue(), request))
                         .toList();
 
-        // start periodic UI updates
+        // start periodic UI updates. Keep the progress snapshot frequent, but
+        // refresh the portfolio model less often so large files are not fully
+        // recalculated on every quote batch.
+        var lastModelRefresh = new long[] { 0L };
         ScheduledFuture<?> periodicUpdate = scheduler.scheduleAtFixedRate(() -> {
             fireSnapshot(request);
             if (request.getAndResetDirty())
-                request.getClient().markDirty();
+            {
+                var now = System.currentTimeMillis();
+                if (now - lastModelRefresh[0] >= MODEL_REFRESH_INTERVAL)
+                {
+                    lastModelRefresh[0] = now;
+                    request.getClient().markDirty();
+                }
+                else
+                {
+                    request.markDirty();
+                }
+            }
         }, 0, UI_PROGRESS_UPDATE_INTERVAL, TimeUnit.MILLISECONDS);
 
         JobGroup jobGroup = new JobGroup(Messages.JobLabelUpdating, 10, jobs.size());

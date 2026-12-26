@@ -116,4 +116,25 @@ public class Trading212CSVExtractorTest
         assertThat(results, hasItem(purchase(hasDate("2021-05-04T10:15"), hasShares(10.0), hasAmount("EUR", 14.20),
                         hasGrossValue("EUR", 14.20), hasForexGrossValue("GBP", 12.55))));
     }
+
+    @Test
+    public void testSameIsinDifferentTickersStaySeparate() throws IOException
+    {
+        var client = new Client();
+        var extractor = new Trading212CSVExtractor(client);
+        var errors = new ArrayList<Exception>();
+
+        var results = TestExtractorHelper.runExtractor(extractor, client, getClass(), "Trading212SharedIsinSample.csv",
+                        errors);
+
+        assertThat(errors, empty());
+        assertThat(countSecurities(results), is(2L));
+        assertThat(countBuySell(results), is(2L));
+        assertThat(results, hasItem(security(hasTicker("DBPG"), hasIsin("LU0411078552"), hasCurrencyCode("EUR"))));
+        assertThat(results, hasItem(security(hasTicker("XS2D"), hasIsin("LU0411078552"), hasCurrencyCode("USD"))));
+        assertThat(results, hasItem(purchase(hasDate("2026-12-03T11:47:57"), hasShares(0.04488503),
+                        hasAmount("EUR", 13.47), hasNote("dbpg-1"))));
+        assertThat(results, hasItem(purchase(hasDate("2026-12-03T13:50:14"), hasShares(2.04570586),
+                        hasAmount("USD", 666.00), hasNote("xs2d-1"))));
+    }
 }

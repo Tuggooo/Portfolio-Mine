@@ -124,5 +124,31 @@ public class SecurityPerformanceSnapshotTest
 
         assertThat(snapshot.getRecords(), hasSize(1));
         assertThat(snapshot.getRecords().get(0).getSecurity(), is(security));
+        snapshot.getRecords().get(0).getTrueTimeWeightedRateOfReturn();
+    }
+
+    @Test
+    public void testInterestLinkedToSecurityDoesNotFailSnapshot()
+    {
+        Client client = new Client();
+        Security security = new SecurityBuilder().addTo(client);
+        Account account = new AccountBuilder().addTo(client);
+
+        new PortfolioBuilder().buy(security, "2026-12-05", Values.Share.factorize(1), Values.Amount.factorize(100))
+                        .addTo(client);
+
+        var interest = new AccountTransaction();
+        interest.setType(AccountTransaction.Type.INTEREST);
+        interest.setDateTime(LocalDate.parse("2026-12-06").atStartOfDay());
+        interest.setSecurity(security);
+        interest.setMonetaryAmount(Money.of(CurrencyUnit.EUR, Values.Amount.factorize(0.01)));
+        account.addTransaction(interest);
+
+        var interval = Interval.of(LocalDate.parse("2026-12-01"), LocalDate.parse("2026-12-22"));
+        var snapshot = LazySecurityPerformanceSnapshot.create(client, new TestCurrencyConverter(), interval);
+
+        assertThat(snapshot.getRecords(), hasSize(1));
+        assertThat(snapshot.getRecords().get(0).getSecurity(), is(security));
+        snapshot.getRecords().get(0).getTrueTimeWeightedRateOfReturn();
     }
 }

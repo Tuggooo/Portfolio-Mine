@@ -1,6 +1,8 @@
 package name.abuchen.portfolio;
 
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
 
 import org.eclipse.core.runtime.ILog;
 import org.eclipse.core.runtime.IStatus;
@@ -14,6 +16,8 @@ public class PortfolioLog
      * Plugin ID for logging.
      */
     private static final String PLUGIN_ID = "name.abuchen.portfolio"; //$NON-NLS-1$
+    private static final long WARNING_DEDUPE_MS = 15_000L;
+    private static final Map<String, Long> RECENT_WARNINGS = new ConcurrentHashMap<>();
 
     private PortfolioLog()
     {
@@ -106,6 +110,13 @@ public class PortfolioLog
      */
     public static void warning(String message)
     {
+        var now = System.currentTimeMillis();
+        var previous = RECENT_WARNINGS.put(message, now);
+        if (previous != null && now - previous < WARNING_DEDUPE_MS)
+            return;
+        if (RECENT_WARNINGS.size() > 500)
+            RECENT_WARNINGS.entrySet().removeIf(entry -> now - entry.getValue() >= WARNING_DEDUPE_MS);
+
         StackWalker walker = StackWalker.getInstance(StackWalker.Option.RETAIN_CLASS_REFERENCE);
         Class<?> callerClass = walker.getCallerClass();
 

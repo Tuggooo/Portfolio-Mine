@@ -112,6 +112,7 @@ public class ClientSecurityFilter implements ClientFilter
         {
             case DIVIDENDS:
             case RENT:
+            case INTEREST:
                 long taxes = t.getUnitSum(Unit.Type.TAX).getAmount();
                 long amount = t.getAmount();
 
@@ -126,6 +127,7 @@ public class ClientSecurityFilter implements ClientFilter
                                                 amount + taxes, null, AccountTransaction.Type.REMOVAL));
                 break;
             case FEES:
+            case INTEREST_CHARGE:
                 getAccount.apply((Account) pair.getOwner()).internalAddTransaction(t);
                 getAccount.apply((Account) pair.getOwner())
                                 .internalAddTransaction(new AccountTransaction(t.getDateTime(), t.getCurrencyCode(),
@@ -149,8 +151,6 @@ public class ClientSecurityFilter implements ClientFilter
             case EXPENSE:
             case TRANSFER_IN:
             case TRANSFER_OUT:
-            case INTEREST:
-            case INTEREST_CHARGE:
             default:
                 throw new IllegalArgumentException("unsupported type " + type); //$NON-NLS-1$
         }

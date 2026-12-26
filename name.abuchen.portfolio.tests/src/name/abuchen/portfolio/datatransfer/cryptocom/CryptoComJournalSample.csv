@@ -1,0 +1,4 @@
+time_utc,journal_type,instrument,side,quantity,cost,realized_pnl,journal_id,trade_id,order_id
+2026-01-10T09:00:00.000Z,FIAT_OPENPAYD_DEPOSIT,USD,NULL_VAL,1000,1000,0,journal-deposit-1,0,0
+2026-01-20T09:00:00.000Z,FUNDING,USD,NULL_VAL,-2.5,-2.5,0,journal-funding-1,0,0
+2026-01-21T09:00:00.000Z,TRADING,BTC,BUY,0.5,0,0,journal-trading-1,0,0

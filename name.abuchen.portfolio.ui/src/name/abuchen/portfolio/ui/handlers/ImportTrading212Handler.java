@@ -98,6 +98,7 @@ public class ImportTrading212Handler
             }
 
             extractor.postProcessing(items);
+            name.abuchen.portfolio.datatransfer.DuplicateImportGuard.markAlreadyImported(client, items);
 
             Map<Extractor, List<Extractor.Item>> result = new HashMap<>();
             result.put(extractor, items);

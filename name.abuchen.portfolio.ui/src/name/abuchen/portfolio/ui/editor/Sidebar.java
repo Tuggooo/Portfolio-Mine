@@ -122,7 +122,7 @@ public final class Sidebar<I> extends Composite
         FormData data = new FormData();
         data.left = new FormAttachment(0);
         data.right = new FormAttachment(100);
-        int offset = indent == 0 ? 20 : 0;
+        int offset = indent == 0 ? 14 : 0;
         data.top = targetList.isEmpty() ? new FormAttachment(0, 5)
                         : new FormAttachment(targetList.get(targetList.size() - 1), offset);
         entry.setLayoutData(data);

@@ -15,6 +15,10 @@ It is a personal edition of [Portfolio Performance](https://www.portfolio-perfor
 - Trading 212 CSV import under **File > Import > Trading 212 (CSV)**
 - An Expenses & Income view under Reports, with monthly totals, deposits, realized trades, and category and place charts
 - Leverage and margin on trades, including a default leverage on the securities account
+- Crypto.com, Gate, and card CSV import under **File > Import**, with protection against importing the same row twice
+- Reconciliation, close position, and quote setup for holdings that have no price
+- Net worth, monthly budget, recurring rent and deposits, a leverage dashboard, and a funding and interest report
+- Share quantities shown with at least 4 decimal places
 - The Portfolio Tracker Max name and logo, an English interface, and a piano-black dark theme
 
 ## Install

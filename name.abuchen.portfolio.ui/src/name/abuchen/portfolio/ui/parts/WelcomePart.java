@@ -75,7 +75,7 @@ public class WelcomePart
     {
         container = new Composite(parent, SWT.NONE);
         container.setBackground(Colors.theme().defaultBackground());
-        GridLayoutFactory.fillDefaults().margins(20, 20).applyTo(container);
+        GridLayoutFactory.fillDefaults().margins(28, 24).applyTo(container);
 
         createHeader(container);
         createContent(container);

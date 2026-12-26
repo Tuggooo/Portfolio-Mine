@@ -1,0 +1,3 @@
+time_utc,instrument,side,quantity,price,fees,fee_instrument,taker_side,journal_type,trade_id,order_id
+2026-01-15T10:00:00.000Z,BTC_USD,BUY,0.5,40000,-10,USD,TAKER,TRADING,trade-btc-1,order-1
+2026-01-16T11:00:00.000Z,ETHUSD-PERP,SELL,2,2000,-1,USD,MAKER,TRADING,trade-eth-perp-1,order-2

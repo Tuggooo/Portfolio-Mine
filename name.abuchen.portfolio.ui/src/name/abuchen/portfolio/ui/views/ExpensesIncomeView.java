@@ -56,10 +56,14 @@ import name.abuchen.portfolio.ui.Messages;
 import name.abuchen.portfolio.ui.dialogs.transactions.AccountTransactionDialog;
 import name.abuchen.portfolio.ui.dialogs.transactions.OpenDialogAction;
 import name.abuchen.portfolio.ui.editor.AbstractFinanceView;
+import name.abuchen.portfolio.ui.util.Colors;
 import name.abuchen.portfolio.ui.util.DropDown;
+import name.abuchen.portfolio.ui.util.SignedValueColors;
 import name.abuchen.portfolio.ui.util.SimpleAction;
+import name.abuchen.portfolio.ui.util.ValueColorScheme;
 import name.abuchen.portfolio.ui.util.chart.BarChart;
 import name.abuchen.portfolio.ui.util.viewers.Column;
+import name.abuchen.portfolio.ui.util.viewers.ColumnViewerSorter;
 import name.abuchen.portfolio.ui.util.viewers.ShowHideColumnHelper;
 
 import jakarta.inject.Inject;
@@ -76,7 +80,11 @@ public class ExpensesIncomeView extends AbstractFinanceView
     private boolean columnsInReverseOrder;
     private MonthlyReport report;
 
-    private Label summary;
+    private Label incomeValue;
+    private Label expensesValue;
+    private Label realizedValue;
+    private Label leveragedValue;
+    private Label netValue;
     private CTabFolder folder;
     private TableViewer monthTable;
     private TableColumnLayout monthLayout;
@@ -128,8 +136,19 @@ public class ExpensesIncomeView extends AbstractFinanceView
         var container = new Composite(parent, SWT.NONE);
         GridLayoutFactory.fillDefaults().numColumns(1).applyTo(container);
 
-        summary = new Label(container, SWT.NONE);
+        var summary = new Composite(container, SWT.NONE);
+        GridLayoutFactory.fillDefaults().numColumns(10).spacing(12, 0).applyTo(summary);
         GridDataFactory.fillDefaults().grab(true, false).applyTo(summary);
+        new Label(summary, SWT.NONE).setText(Messages.LabelIncome);
+        incomeValue = new Label(summary, SWT.NONE);
+        new Label(summary, SWT.NONE).setText(Messages.LabelExpenses);
+        expensesValue = new Label(summary, SWT.NONE);
+        new Label(summary, SWT.NONE).setText(Messages.LabelRealizedTrades);
+        realizedValue = new Label(summary, SWT.NONE);
+        new Label(summary, SWT.NONE).setText(Messages.LabelRealizedLeveragedTrades);
+        leveragedValue = new Label(summary, SWT.NONE);
+        new Label(summary, SWT.NONE).setText(Messages.LabelNet);
+        netValue = new Label(summary, SWT.NONE);
 
         folder = new CTabFolder(container, SWT.BORDER);
         GridDataFactory.fillDefaults().grab(true, true).applyTo(folder);
@@ -154,7 +173,7 @@ public class ExpensesIncomeView extends AbstractFinanceView
 
         monthTable = new TableViewer(container, SWT.FULL_SELECTION);
         monthTable.getTable().setHeaderVisible(true);
-        monthTable.getTable().setLinesVisible(true);
+        monthTable.getTable().setLinesVisible(false);
         monthTable.setContentProvider(ArrayContentProvider.getInstance());
 
         var item = new CTabItem(folder, SWT.NONE);
@@ -182,6 +201,7 @@ public class ExpensesIncomeView extends AbstractFinanceView
                 return Values.Date.format(tx(element).getDateTime().toLocalDate());
             }
         });
+        date.setSorter(ColumnViewerSorter.create(e -> tx(e).getDateTime()));
         helper.addColumn(date);
 
         var account = new Column(Messages.ColumnAccount, SWT.LEFT, 140);
@@ -193,6 +213,7 @@ public class ExpensesIncomeView extends AbstractFinanceView
                 return pair(element).getOwner().toString();
             }
         });
+        account.setSorter(ColumnViewerSorter.createIgnoreCase(e -> pair(e).getOwner().toString()));
         helper.addColumn(account);
 
         var type = new Column(Messages.ColumnTransactionType, SWT.LEFT, 110);
@@ -204,6 +225,7 @@ public class ExpensesIncomeView extends AbstractFinanceView
                 return tx(element).getType().toString();
             }
         });
+        type.setSorter(ColumnViewerSorter.createIgnoreCase(e -> tx(e).getType().toString()));
         helper.addColumn(type);
 
         var txCategory = new Column(Messages.ColumnCashflowCategory, SWT.LEFT, 140);
@@ -217,6 +239,10 @@ public class ExpensesIncomeView extends AbstractFinanceView
                 return cashflowCategory != null ? cashflowCategory.toString() : "";
             }
         });
+        txCategory.setSorter(ColumnViewerSorter.createIgnoreCase(e -> {
+            var cashflowCategory = CashflowCollector.categoryOf(getClient(), (Account) pair(e).getOwner(), tx(e));
+            return cashflowCategory != null ? cashflowCategory.toString() : "";
+        }));
         helper.addColumn(txCategory);
 
         var place = new Column(Messages.ColumnPlace, SWT.LEFT, 160);
@@ -228,6 +254,7 @@ public class ExpensesIncomeView extends AbstractFinanceView
                 return CashflowCollector.placeOf(tx(element));
             }
         });
+        place.setSorter(ColumnViewerSorter.createIgnoreCase(e -> CashflowCollector.placeOf(tx(e))));
         helper.addColumn(place);
 
         var amount = new Column(Messages.ColumnAmount, SWT.RIGHT, 110);
@@ -238,7 +265,15 @@ public class ExpensesIncomeView extends AbstractFinanceView
             {
                 return Values.Money.format(tx(element).getMonetaryAmount());
             }
+
+            @Override
+            public Color getForeground(Object element)
+            {
+                return tx(element).getType().isDebit() ? ValueColorScheme.current().negativeForeground()
+                                : ValueColorScheme.current().positiveForeground();
+            }
         });
+        amount.setSorter(ColumnViewerSorter.create(e -> tx(e).getMonetaryAmount()));
         helper.addColumn(amount);
 
         var note = new Column(Messages.ColumnNote, SWT.LEFT, 220);
@@ -251,10 +286,14 @@ public class ExpensesIncomeView extends AbstractFinanceView
                 return value != null ? value : "";
             }
         });
+        note.setSorter(ColumnViewerSorter.createIgnoreCase(e -> {
+            var value = tx(e).getNote();
+            return value != null ? value : "";
+        }));
         helper.addColumn(note);
         helper.createColumns();
         transactionTable.getTable().setHeaderVisible(true);
-        transactionTable.getTable().setLinesVisible(true);
+        transactionTable.getTable().setLinesVisible(false);
         transactionTable.setContentProvider(ArrayContentProvider.getInstance());
         transactionTable.addDoubleClickListener(event -> editSelection());
 
@@ -278,12 +317,22 @@ public class ExpensesIncomeView extends AbstractFinanceView
         updateCharts(converter);
 
         var currency = getClient().getBaseCurrency();
-        summary.setText(MessageFormat.format(Messages.LabelExpensesAndIncomeSummary,
-                        Values.Money.format(Money.of(currency, report.totalIncome().getSum())),
-                        Values.Money.format(Money.of(currency, report.totalExpenses().getSum())),
-                        Values.Money.format(Money.of(currency, report.realizedTrades().getSum())),
-                        Values.Money.format(Money.of(currency, report.realizedLeveragedTrades().getSum())),
-                        Values.Money.format(Money.of(currency, report.net().getSum()))));
+        var income = Money.of(currency, report.totalIncome().getSum());
+        var expenses = Money.of(currency, report.totalExpenses().getSum());
+        var realized = Money.of(currency, report.realizedTrades().getSum());
+        var leveraged = Money.of(currency, report.realizedLeveragedTrades().getSum());
+        var net = Money.of(currency, report.net().getSum());
+        incomeValue.setText(Values.Money.format(income));
+        expensesValue.setText(Values.Money.format(expenses));
+        realizedValue.setText(Values.Money.format(realized));
+        leveragedValue.setText(Values.Money.format(leveraged));
+        netValue.setText(Values.Money.format(net));
+        SignedValueColors.apply(incomeValue, income);
+        expensesValue.setForeground(expenses.isZero() ? Colors.theme().defaultForeground()
+                        : ValueColorScheme.current().negativeForeground());
+        SignedValueColors.apply(realizedValue, realized);
+        SignedValueColors.apply(leveragedValue, leveraged);
+        SignedValueColors.apply(netValue, net);
         updateTitle(Messages.LabelExpensesAndIncome);
     }
 
@@ -445,6 +494,14 @@ public class ExpensesIncomeView extends AbstractFinanceView
             {
                 return ((MonthlyLine) element).isTotal() ? boldFont : null;
             }
+
+            @Override
+            public Color getForeground(Object element)
+            {
+                var line = (MonthlyLine) element;
+                var value = sumColumn ? line.getSum() : line.getValue(index);
+                return colorFor(line, value);
+            }
         });
         monthLayout.setColumnData(column.getColumn(), new ColumnPixelData(sumColumn ? 90 : 55));
     }
@@ -456,6 +513,19 @@ public class ExpensesIncomeView extends AbstractFinanceView
         if (columnsInReverseOrder && order.size() > 2)
             Collections.reverse(order.subList(1, order.size() - 1));
         monthTable.getTable().setColumnOrder(order.stream().mapToInt(i -> i).toArray());
+    }
+
+    private Color colorFor(MonthlyLine line, long value)
+    {
+        if (value == 0)
+            return null;
+
+        return switch (line.getKind())
+        {
+            case EXPENSE_CATEGORY, TOTAL_EXPENSES -> ValueColorScheme.current().negativeForeground();
+            case INCOME_CATEGORY, TOTAL_INCOME -> ValueColorScheme.current().positiveForeground();
+            case REALIZED_TRADES, REALIZED_LEVERAGED_TRADES, NET -> SignedValueColors.foreground(value);
+        };
     }
 
     private String labelOf(MonthlyLine line)

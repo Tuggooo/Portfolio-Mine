@@ -13,6 +13,7 @@ import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
@@ -23,6 +24,7 @@ import org.apache.commons.csv.CSVRecord;
 
 import name.abuchen.portfolio.Messages;
 import name.abuchen.portfolio.datatransfer.Extractor;
+import name.abuchen.portfolio.datatransfer.QuoteSetup;
 import name.abuchen.portfolio.datatransfer.SecurityCache;
 import name.abuchen.portfolio.model.AccountTransaction;
 import name.abuchen.portfolio.model.AccountTransferEntry;
@@ -42,6 +44,7 @@ public class Trading212CSVExtractor implements Extractor
     private static final DateTimeFormatter LOCAL_DATE_TIME = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     private final Client client;
+    private final Map<String, Security> securitiesByTicker = new HashMap<>();
 
     public Trading212CSVExtractor(Client client)
     {
@@ -380,14 +383,52 @@ public class Trading212CSVExtractor implements Extractor
         var name = field(csvRecord, "Name");
         var priceCurrency = normalizeCurrency(field(csvRecord, "Currency (Price / share)"));
 
-        return securityCache.lookup(isin, ticker, null, name, () -> {
-            var security = new Security(name.isEmpty() ? ticker : name, priceCurrency);
-            if (!isin.isEmpty())
-                security.setIsin(isin);
-            if (!ticker.isEmpty())
-                security.setTickerSymbol(ticker);
-            return security;
-        });
+        if (!ticker.isEmpty())
+        {
+            var known = securityByTicker(ticker);
+            if (known != null)
+                return known;
+        }
+
+        var security = securityCache.lookup(isin, ticker, null, name, () -> createSecurity(name, ticker, isin, priceCurrency));
+
+        // Trading 212 reuses one ISIN and name for different listings, such as
+        // DBPG and XS2D. A matching ISIN must not collapse those into one holding.
+        if (!ticker.isEmpty() && security.getTickerSymbol() != null && !security.getTickerSymbol().isBlank()
+                        && !ticker.equalsIgnoreCase(security.getTickerSymbol()))
+            security = createSecurity(name, ticker, isin, priceCurrency);
+
+        if (!ticker.isEmpty())
+            securitiesByTicker.put(ticker.toUpperCase(Locale.ROOT), security);
+        return security;
+    }
+
+    private Security securityByTicker(String ticker)
+    {
+        var cached = securitiesByTicker.get(ticker.toUpperCase(Locale.ROOT));
+        if (cached != null)
+            return cached;
+
+        for (var security : client.getSecurities())
+        {
+            if (ticker.equalsIgnoreCase(security.getTickerSymbol()))
+                return security;
+        }
+        return null;
+    }
+
+    private static Security createSecurity(String name, String ticker, String isin, String priceCurrency)
+    {
+        var label = name.isEmpty() ? ticker : name;
+        if (!ticker.isEmpty() && !label.contains(ticker))
+            label = label + " (" + ticker + ")";
+        var security = new Security(label, priceCurrency);
+        if (!isin.isEmpty())
+            security.setIsin(isin);
+        if (!ticker.isEmpty())
+            security.setTickerSymbol(ticker);
+        QuoteSetup.assign(security);
+        return security;
     }
 
     private void addFx(CSVRecord csvRecord, Transaction transaction, Security security, String accountCurrency,

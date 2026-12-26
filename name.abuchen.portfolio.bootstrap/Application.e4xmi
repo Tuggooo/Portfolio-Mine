@@ -69,6 +69,9 @@
           </children>
           <children xsi:type="menu:HandledMenuItem" xmi:id="_TRCSVImportMenuItem" elementId="name.abuchen.portfolio.ui.menu.file.import.traderepublic" label="%command.import.traderepublic" iconURI="platform:/plugin/name.abuchen.portfolio.ui/icons/logos/traderepublic.svg" command="_TRCSVImportCommand"/>
           <children xsi:type="menu:HandledMenuItem" xmi:id="_T212CSVImportMenuItem" elementId="name.abuchen.portfolio.ui.menu.file.import.trading212" label="%command.import.trading212" command="_T212CSVImportCommand"/>
+          <children xsi:type="menu:HandledMenuItem" xmi:id="_CryptoComCSVImportMenuItem" elementId="name.abuchen.portfolio.ui.menu.file.import.cryptocom" label="%command.import.cryptocom" command="_CryptoComCSVImportCommand"/>
+          <children xsi:type="menu:HandledMenuItem" xmi:id="_GateCSVImportMenuItem" elementId="name.abuchen.portfolio.ui.menu.file.import.gate" label="%command.import.gate" command="_GateCSVImportCommand"/>
+          <children xsi:type="menu:HandledMenuItem" xmi:id="_CardCSVImportMenuItem" elementId="name.abuchen.portfolio.ui.menu.file.import.card" label="%command.import.card" command="_CardCSVImportCommand"/>
           <children xsi:type="menu:MenuSeparator" xmi:id="_30NnAAtvEeW4ucTlYYYvbw" elementId="name.abuchen.portfolio.bootstrap.menuseparator.1"/>
           <children xsi:type="menu:DirectMenuItem" xmi:id="_24C5sAtvEeW4ucTlYYYvbw" elementId="name.abuchen.portfolio.ui.menu.file.import.import-xml" label="%command.import.xml.import-xml" tooltip="" enabled="false"/>
           <children xsi:type="menu:HandledMenuItem" xmi:id="_EbXUwAtwEeW4ucTlYYYvbw" elementId="name.abuchen.portfolio.ui.menu.file.import.ib" label="%command.import.xml.ib" tooltip="%command.import.xml.ib.tooltip" command="_QQsCcLCxEeefXq-wtldCQQ"/>
@@ -187,6 +190,9 @@
   <handlers xmi:id="_LyQvULCxEeefXq-wtldCQQ" elementId="name.abuchen.portfolio.ui.handler.import.ib" contributionURI="bundleclass://name.abuchen.portfolio.ui/name.abuchen.portfolio.ui.handlers.ImportIBHandler" command="_QQsCcLCxEeefXq-wtldCQQ"/>
   <handlers xmi:id="_TRCSVImportHandler" elementId="name.abuchen.portfolio.ui.handler.import.traderepublic" contributionURI="bundleclass://name.abuchen.portfolio.ui/name.abuchen.portfolio.ui.handlers.ImportTradeRepublicHandler" command="_TRCSVImportCommand"/>
   <handlers xmi:id="_T212CSVImportHandler" elementId="name.abuchen.portfolio.ui.handler.import.trading212" contributionURI="bundleclass://name.abuchen.portfolio.ui/name.abuchen.portfolio.ui.handlers.ImportTrading212Handler" command="_T212CSVImportCommand"/>
+  <handlers xmi:id="_CryptoComCSVImportHandler" elementId="name.abuchen.portfolio.ui.handler.import.cryptocom" contributionURI="bundleclass://name.abuchen.portfolio.ui/name.abuchen.portfolio.ui.handlers.ImportCryptoComHandler" command="_CryptoComCSVImportCommand"/>
+  <handlers xmi:id="_GateCSVImportHandler" elementId="name.abuchen.portfolio.ui.handler.import.gate" contributionURI="bundleclass://name.abuchen.portfolio.ui/name.abuchen.portfolio.ui.handlers.ImportGateHandler" command="_GateCSVImportCommand"/>
+  <handlers xmi:id="_CardCSVImportHandler" elementId="name.abuchen.portfolio.ui.handler.import.card" contributionURI="bundleclass://name.abuchen.portfolio.ui/name.abuchen.portfolio.ui.handlers.ImportCardHandler" command="_CardCSVImportCommand"/>
   <handlers xmi:id="_Gig3QBiPEeOR1rNFCzC82A" elementId="name.abuchen.portfolio.ui.handler.consistencychecks" contributionURI="bundleclass://name.abuchen.portfolio.ui/name.abuchen.portfolio.ui.handlers.tools.RunConsistencyChecksHandler" command="_D9tYMBiPEeOR1rNFCzC82A"/>
   <handlers xmi:id="_BackfillExDatesHandler" elementId="name.abuchen.portfolio.ui.handler.backfillExDates" contributionURI="bundleclass://name.abuchen.portfolio.ui/name.abuchen.portfolio.ui.handlers.tools.BackfillExDatesHandler" command="_BackfillExDatesCommand"/>
   <handlers xmi:id="_0fz04BiQEeOR1rNFCzC82A" elementId="name.abuchen.portfolio.ui.handler.updatequotes" contributionURI="bundleclass://name.abuchen.portfolio.ui/name.abuchen.portfolio.ui.handlers.UpdateQuotesHandler" command="_tukxoBiQEeOR1rNFCzC82A"/>
@@ -282,6 +288,9 @@
   <commands xmi:id="_QQsCcLCxEeefXq-wtldCQQ" elementId="name.abuchen.portfolio.ui.command.import.ib" commandName="importCommand.ib"/>
   <commands xmi:id="_TRCSVImportCommand" elementId="name.abuchen.portfolio.ui.command.import.traderepublic" commandName="importCommand.traderepublic"/>
   <commands xmi:id="_T212CSVImportCommand" elementId="name.abuchen.portfolio.ui.command.import.trading212" commandName="importCommand.trading212"/>
+  <commands xmi:id="_CryptoComCSVImportCommand" elementId="name.abuchen.portfolio.ui.command.import.cryptocom" commandName="importCommand.cryptocom"/>
+  <commands xmi:id="_GateCSVImportCommand" elementId="name.abuchen.portfolio.ui.command.import.gate" commandName="importCommand.gate"/>
+  <commands xmi:id="_CardCSVImportCommand" elementId="name.abuchen.portfolio.ui.command.import.card" commandName="importCommand.card"/>
   <commands xmi:id="_tukxoBiQEeOR1rNFCzC82A" elementId="name.abuchen.portfolio.ui.command.updatequotes" commandName="%command.updateQuotes.label">
     <parameters xmi:id="_L7VRQApDEeqsXLK6ns2Lug" elementId="name.abuchen.portfolio.ui.param.filter" name="filter"/>
     <parameters xmi:id="_WatchlistNameParam" elementId="name.abuchen.portfolio.ui.param.watchlist" name="watchlist"/>

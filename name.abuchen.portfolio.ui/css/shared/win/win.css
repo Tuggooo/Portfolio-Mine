@@ -1,14 +1,23 @@
 .heading1 {
-	font-size: 16px;
+	font-size: 20px;
+}
+
+.heading2 {
+	font-size: 14px;
 }
 
 .kpi {
-	font-size: 22px;
+	font-size: 24px;
+}
+
+.kpi-label {
+	font-size: 12px;
 }
 
 Table,
 Tree {
 	swt-lines-visible: false;
+	font-size: 13px;
 }
 
 .datapoint {

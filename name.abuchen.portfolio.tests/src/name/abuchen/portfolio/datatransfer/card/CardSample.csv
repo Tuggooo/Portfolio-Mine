@@ -1,0 +1,3 @@
+timestamp,type,description,status,amount,currency,card,card holder name,original amount,original currency,cashback earned,cashback currency,category,spending mode,transaction id
+2026-12-18 18:35:29 UTC,card_spend,Sample Station,PENDING,15,EUR,0000,Sample,15,EUR,0,EUR,5541 - Service Stations,Direct Pay,card-tx-1
+2026-12-17 10:00:00 UTC,topup,Top up,COMPLETED,100,EUR,0000,Sample,100,EUR,0,EUR,,Direct Pay,card-tx-2
